@@ -70,6 +70,25 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
+async function downloadIosMobileconfig() {
+  try {
+    // Se o SW já está ativo (v2.25+), ele entrega ./assets/piff-paff-gym.mobileconfig com Content-Type: application/x-apple-aspen-config
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      window.location.href = `./assets/piff-paff-gym.mobileconfig?t=${Date.now()}`;
+      return;
+    }
+    // Fallback imediato (1ª visita): converte para Data URI com MIME oficial da Apple
+    const res = await fetch(`./assets/piff-paff-gym.mobileconfig?t=${Date.now()}`);
+    if (!res.ok) throw new Error('Falha ao baixar perfil');
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    window.location.href = `data:application/x-apple-aspen-config;base64,${btoa(bin)}`;
+  } catch {
+    window.location.href = './instalar.html';
+  }
+}
+
 function triggerPwaInstall() {
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
@@ -87,25 +106,29 @@ function triggerPwaInstall() {
         <div class="pwa-guide-block">
           <strong>🍎 Instalação Direta por Perfil iOS (.mobileconfig)</strong>
           <ol>
-            <li>Toque no botão verde abaixo e selecione <strong>Permitir</strong> para baixar o perfil do Piff Paff Gym.</li>
+            <li>Abra no <strong>Safari</strong>, toque no botão verde abaixo e selecione <strong>Permitir</strong>.</li>
             <li>Abra <strong>Ajustes</strong> no iPhone → toque em <strong>Perfil Baixado</strong> (no topo).</li>
             <li>Toque em <strong>Instalar</strong> → digite seu código → pronto! O app aparece em tela cheia na tela inicial.</li>
           </ol>
         </div>
-        <a
-          href="./assets/piff-paff-gym.mobileconfig"
-          download="Piff-Paff-Gym.mobileconfig"
+        <button
+          type="button"
           class="btn btn-emerald btn-full btn-lg"
           id="btn-download-ios-profile"
         >
           🍎 Baixar Perfil de Instalação (iOS)
-        </a>
+        </button>
         <div class="pwa-guide-block">
           <strong>🤖 Android (Chrome)</strong>
           <p class="hint-line">No Chrome do Android, toque em <strong>⋮ → Instalar aplicativo</strong>.</p>
         </div>
       </div>
-    `
+    `,
+    (modalBody) => {
+      modalBody.querySelector('#btn-download-ios-profile')?.addEventListener('click', () => {
+        downloadIosMobileconfig();
+      });
+    }
   );
 }
 

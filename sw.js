@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piff-paff-gym-v2.24.0';
+const CACHE_NAME = 'piff-paff-gym-v2.25.0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -123,6 +123,24 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('supabase.co') ||
     url.hostname.includes('firestore.googleapis.com')
   ) {
+    return;
+  }
+
+  // Entrega o perfil iOS .mobileconfig com o MIME oficial exigido pelo Safari da Apple
+  if (url.pathname.endsWith('.mobileconfig')) {
+    event.respondWith(
+      fetch(request).then(async (response) => {
+        const buf = await response.arrayBuffer();
+        return new Response(buf, {
+          status: response.status,
+          headers: {
+            'Content-Type': 'application/x-apple-aspen-config',
+            'Content-Disposition': 'inline; filename="Piff-Paff-Gym.mobileconfig"',
+            'Cache-Control': 'no-cache',
+          },
+        });
+      })
+    );
     return;
   }
 

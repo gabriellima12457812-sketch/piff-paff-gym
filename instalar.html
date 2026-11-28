@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Instalar Piff Paff Gym — Perfil Oficial iOS</title>
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, rgba(16,185,129,0.16), #09090b 65%);
+      color: #fafafa;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .card {
+      width: min(420px, 92vw);
+      background: #121216;
+      border: 1px solid rgba(16,185,129,0.32);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .logo {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      border: 2px solid rgba(16,185,129,0.5);
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.4);
+      color: #34d399;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
+    p.sub { margin: 0 0 18px; color: #a1a1aa; font-size: 13.5px; line-height: 1.45; }
+    .steps {
+      text-align: left;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #d4d4d8;
+      line-height: 1.55;
+    }
+    .steps ol { margin: 6px 0 0; padding-left: 18px; }
+    .steps li { margin-bottom: 6px; }
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #10b981;
+      color: #09090b;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #e4e4e7;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .warn {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #f59e0b;
+      display: none;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #34d399;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./icons/icon-192.png" alt="Piff Paff Gym" class="logo" />
+    <div><span class="pill">INSTALAÇÃO OFICIAL · v2.25</span></div>
+    <h1>Piff Paff Gym</h1>
+    <p class="sub">Instale o aplicativo atualizado em tela cheia no seu iPhone via Perfil iOS oficial.</p>
+
+    <div class="steps">
+      <strong>Passo a passo no iPhone (abra no Safari):</strong>
+      <ol>
+        <li>Toque em <strong>Baixar Perfil Oficial (iOS)</strong> abaixo e toque em <strong>Permitir</strong>.</li>
+        <li>Abra <strong>Ajustes</strong> do iPhone → toque em <strong>Perfil Baixado</strong> (no topo).</li>
+        <li>Toque em <strong>Instalar</strong> → digite sua senha → pronto!</li>
+      </ol>
+    </div>
+
+    <button id="btn-install-profile" class="btn" type="button">
+      🍎 Baixar Perfil Oficial (iOS)
+    </button>
+
+    <a href="./index.html" class="btn btn-ghost">Abrir o App Agora →</a>
+
+    <div id="status-msg" class="status"></div>
+    <div id="safari-warn" class="warn">
+      ⚠️ Abra esta página no <strong>Safari</strong> (navegadores dentro do WhatsApp/Instagram bloqueiam perfis iOS).
+    </div>
+  </main>
+
+  <script>
+    const ua = navigator.userAgent || '';
+    const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Line|TikTok|CriOS|FxiOS/i.test(ua);
+    if (isInApp) {
+      document.getElementById('safari-warn').style.display = 'block';
+    }
+
+    document.getElementById('btn-install-profile').addEventListener('click', async () => {
+      const status = document.getElementById('status-msg');
+      status.textContent = 'Preparando perfil oficial Apple...';
+      try {
+        const res = await fetch('./assets/piff-paff-gym.mobileconfig?v=225');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        const dataUri = 'data:application/x-apple-aspen-config;base64,' + btoa(bin);
+        status.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
+        window.location.href = dataUri;
+      } catch (err) {
+        status.textContent = 'Erro ao preparar perfil. Tente abrir direto no Safari.';
+      }
+    });
+  </script>
+</body>
+</html>
