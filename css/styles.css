@@ -3448,3 +3448,11 @@ select {
   flex-direction: column;
   gap: 3px;
 }
+
+.add-ex-live-preview .demo-frames-wrap {
+  height: 168px;
+}
+
+.mt-6 {
+  margin-top: 6px;
+}

@@ -190,14 +190,15 @@ export function renderExerciseDemoMarkup(exerciseName, muscleName, compact = fal
   `;
 }
 
-export function mountDemoVideos(container) {
-  stopAllDemoVideos();
-  if (!container) return;
+export function mountDemoVideos(container, { preserveExisting = false } = {}) {
+  if (!preserveExisting) stopAllDemoVideos();
+  if (!container) return () => {};
 
   const stages = Array.from(container.querySelectorAll('[data-demo-stage]'));
-  if (!stages.length) return;
+  if (!stages.length) return () => {};
 
   let disposed = false;
+  const localCleanups = [];
 
   // Só ativa a transição leve após o frame B estar 100% decodificado (evita sumir/piscar no iOS)
   stages.forEach((stage) => {
@@ -232,13 +233,17 @@ export function mountDemoVideos(container) {
       }
     };
     stage.addEventListener('click', onTap);
-    activeCleanupFns.add(() => stage.removeEventListener('click', onTap));
+    localCleanups.push(() => stage.removeEventListener('click', onTap));
   });
 
   // Sincronização leve do rótulo de fase (ciclo de 3.2s controlado por CSS GPU)
   const CYCLE_MS = 3200;
   const startedAt = performance.now();
   const intervalId = setInterval(() => {
+    if (disposed || !container.isConnected) {
+      cleanup();
+      return;
+    }
     const p = ((performance.now() - startedAt) % CYCLE_MS) / CYCLE_MS;
     const inPeak = p >= 0.40 && p < 0.88;
 
@@ -255,8 +260,14 @@ export function mountDemoVideos(container) {
     }
   }, 160);
 
-  activeCleanupFns.add(() => {
+  const cleanup = () => {
+    if (disposed) return;
     disposed = true;
     clearInterval(intervalId);
-  });
+    for (const fn of localCleanups) fn();
+    activeCleanupFns.delete(cleanup);
+  };
+
+  activeCleanupFns.add(cleanup);
+  return cleanup;
 }

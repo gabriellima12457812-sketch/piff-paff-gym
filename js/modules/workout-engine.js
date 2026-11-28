@@ -598,7 +598,14 @@ function renderMiniAtlasHighlight(muscleObj) {
 }
 
 function openAddExerciseToSessionModal(container, ctx, targetSession, isContinuation = false) {
+  let cleanupModalDemos = null;
+
   const renderPickerContent = (modalBody) => {
+    if (typeof cleanupModalDemos === 'function') {
+      cleanupModalDemos();
+      cleanupModalDemos = null;
+    }
+
     const activeMuscle =
       ATLAS_MUSCLES.find((m) => m.id === addExSelectedMuscleId) || ATLAS_MUSCLES[0];
 
@@ -639,35 +646,30 @@ function openAddExerciseToSessionModal(container, ctx, targetSession, isContinua
         <div class="mini-eyebrow">2. EXERCÍCIOS DE ${escapeHtml(activeMuscle.name.toUpperCase())} (${activeMuscle.exercises.length})</div>
         <div class="add-ex-pick-list">
           ${activeMuscle.exercises
-            .map((ex, idx) => {
-              const motion = detectExerciseMotion(ex.name, activeMuscle.name);
-              const thumbSrc = `./assets/demos/${motion}_b.jpg?v=4`;
-              return `
+            .map(
+              (ex, idx) => `
               <div class="add-ex-pick-card">
-                <div class="add-ex-pick-row">
-                  <div class="add-ex-pick-thumb">
-                    <img src="${thumbSrc}" alt="${escapeHtml(ex.name)} — músculo marcado" loading="eager" />
-                    <span class="add-ex-pick-thumb-badge">ONDE PEGA</span>
-                  </div>
-                  <div class="add-ex-pick-meta">
-                    <div class="add-ex-pick-top">
-                      <h4 class="add-ex-pick-name">${escapeHtml(ex.name)}</h4>
-                      <span class="pill pill-neutral pill-xs">${escapeHtml(ex.reps)}</span>
-                    </div>
-                    <div class="add-ex-pick-target">🎯 ${escapeHtml(activeMuscle.name)}: ${escapeHtml(activeMuscle.anatomy)}</div>
-                  </div>
+                <div class="add-ex-live-preview">
+                  ${renderExerciseDemoMarkup(ex.name, activeMuscle.name, true)}
                 </div>
+                <div class="add-ex-pick-top mt-6">
+                  <h4 class="add-ex-pick-name">${escapeHtml(ex.name)}</h4>
+                  <span class="pill pill-neutral pill-xs">${escapeHtml(ex.reps)}</span>
+                </div>
+                <div class="add-ex-pick-target">🎯 Atinge: ${escapeHtml(activeMuscle.name)} — ${escapeHtml(activeMuscle.anatomy)}</div>
                 <p class="add-ex-pick-cue">${escapeHtml(ex.cue)}</p>
                 <button type="button" class="btn btn-xs btn-emerald mt-4" data-inject-atlas-ex="${idx}">
                   + Colocar no Treino Agora (com Vídeo & Séries)
                 </button>
               </div>
-            `;
-            })
+            `
+            )
             .join('')}
         </div>
       </div>
     `;
+
+    cleanupModalDemos = mountDemoVideos(modalBody, { preserveExisting: true });
 
     modalBody.querySelectorAll('[data-pick-add-muscle]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -681,6 +683,11 @@ function openAddExerciseToSessionModal(container, ctx, targetSession, isContinua
         const idx = Number(btn.dataset.injectAtlasEx);
         const atlasEx = activeMuscle.exercises[idx];
         if (!atlasEx) return;
+
+        if (typeof cleanupModalDemos === 'function') {
+          cleanupModalDemos();
+          cleanupModalDemos = null;
+        }
 
         let sessionToUse = targetSession;
         if (!sessionToUse || isContinuation) {
