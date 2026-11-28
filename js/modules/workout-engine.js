@@ -16,6 +16,7 @@ import {
   buildCustomWorkoutSession,
 } from '../data/workouts.js';
 import { renderExerciseDemoMarkup, mountDemoVideos } from './exercise-demo.js';
+import { ATLAS_MUSCLES } from './atlas.js';
 import {
   renderCardioScreen,
   resetCardioRuntime,
@@ -412,6 +413,10 @@ function ensureSession(ctx) {
   const location = user.location || 'gym';
   const level = user.level || 'intermediate';
 
+  if (activeSession && sessionKey.startsWith('extra_cont_') && sessionKey.endsWith(`_${user.uid}`)) {
+    return activeSession;
+  }
+
   if (selectedCustomId) {
     const custom = (data.customWorkouts || []).find((cw) => cw.id === selectedCustomId);
     if (custom) {
@@ -478,6 +483,163 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+let addExSelectedMuscleId = 'peito';
+
+function createSessionExerciseFromAtlas(atlasEx, muscleObj, ctx) {
+  const level = ctx.user?.level || 'intermediate';
+  const loadHistory = ctx.data?.loadHistory || {};
+  const hist = loadHistory[atlasEx.name] || [];
+  const prKg = hist.length ? Math.max(...hist.map((e) => Number(e.weightKg) || 0)) : 0;
+  const lastKg = hist.length ? Number(hist[hist.length - 1].weightKg) || 0 : 0;
+
+  // Faz parse de strings como "4×8–12", "7×12 (35s)", "3×40s"
+  const raw = String(atlasEx.reps || '4×10–12');
+  const mSets = raw.match(/(\d+)\s*[×x]/i);
+  let numSets = mSets ? Number(mSets[1]) : 4;
+  if (level === 'beginner' && numSets > 3) numSets = 3;
+  const isFst7 = raw.includes('7×') || raw.includes('FST-7');
+  const repsPart = raw.replace(/^\d+\s*[×x]\s*/i, '').replace(/\([^)]*\)/g, '').trim() || '10–12';
+  const restMatch = raw.match(/(\d+)\s*s/i);
+  const restSec = isFst7 ? 35 : restMatch && raw.includes('(') ? Number(restMatch[1]) : level === 'pro' ? 75 : 60;
+
+  const defaultLoadByMuscle = {
+    peito: 24,
+    ombros: 12,
+    costas: 40,
+    trapezio: 30,
+    biceps: 14,
+    triceps: 20,
+    antebraco: 12,
+    abdomen: 0,
+    lombar: 20,
+    gluteos: 50,
+    quadriceps: 50,
+    posteriores: 40,
+    panturrilha: 40,
+  };
+  const isBodyweight = /flex[aã]o|prancha|vacuum|barra fixa|mergulho|dead hang|superman|canivete|slider|ponte|y-t-w/i.test(atlasEx.name);
+  const suggestedLoad = lastKg || (isBodyweight ? 0 : defaultLoadByMuscle[muscleObj.id] ?? 20);
+
+  const exObj = {
+    id: `extra_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    name: atlasEx.name,
+    muscle: muscleObj.name,
+    reps: repsPart,
+    restSec,
+    loadKg: suggestedLoad,
+    prKg,
+    isFst7,
+    rpeLabel: level === 'pro' ? 'RPE 9–10' : level === 'beginner' ? 'RPE 7 · Controle' : 'RPE 8–9',
+    technique: `🎯 Atinge: ${muscleObj.anatomy}. ${atlasEx.cue}`,
+    sets: Array.from({ length: Math.max(1, numSets) }, (_, i) => ({
+      index: i + 1,
+      done: false,
+    })),
+  };
+  getExerciseActualReps(exObj);
+  return exObj;
+}
+
+function openAddExerciseToSessionModal(container, ctx, targetSession, isContinuation = false) {
+  const renderPickerContent = (modalBody) => {
+    const activeMuscle =
+      ATLAS_MUSCLES.find((m) => m.id === addExSelectedMuscleId) || ATLAS_MUSCLES[0];
+
+    modalBody.innerHTML = `
+      <div class="add-ex-modal">
+        <div class="mini-eyebrow">1. ESCOLHA A PARTE DO CORPO</div>
+        <div class="add-ex-muscle-chips">
+          ${ATLAS_MUSCLES.map(
+            (m) => `
+            <button
+              type="button"
+              class="add-ex-muscle-chip ${m.id === activeMuscle.id ? 'active' : ''}"
+              data-pick-add-muscle="${m.id}"
+            >
+              <span>${m.icon}</span> ${escapeHtml(m.name)}
+            </button>
+          `
+          ).join('')}
+        </div>
+
+        <div class="add-ex-anatomy-banner">
+          <strong>${activeMuscle.icon} ${escapeHtml(activeMuscle.name)} — O que atinge:</strong>
+          <span>${escapeHtml(activeMuscle.anatomy)}</span>
+        </div>
+
+        <div class="mini-eyebrow">2. TOQUE PARA COLOCAR NO TREINO (${activeMuscle.exercises.length})</div>
+        <div class="add-ex-pick-list">
+          ${activeMuscle.exercises
+            .map(
+              (ex, idx) => `
+              <div class="add-ex-pick-card">
+                <div class="add-ex-pick-top">
+                  <h4 class="add-ex-pick-name">${escapeHtml(ex.name)}</h4>
+                  <span class="pill pill-neutral pill-xs">${escapeHtml(ex.reps)}</span>
+                </div>
+                <div class="add-ex-pick-target">🎯 Atinge: ${escapeHtml(activeMuscle.name)} (${escapeHtml(activeMuscle.anatomy)})</div>
+                <p class="add-ex-pick-cue">${escapeHtml(ex.cue)}</p>
+                <button type="button" class="btn btn-xs btn-emerald mt-4" data-inject-atlas-ex="${idx}">
+                  + Colocar no Treino Agora (com Vídeo & Séries)
+                </button>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+
+    modalBody.querySelectorAll('[data-pick-add-muscle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        addExSelectedMuscleId = btn.dataset.pickAddMuscle;
+        renderPickerContent(modalBody);
+      });
+    });
+
+    modalBody.querySelectorAll('[data-inject-atlas-ex]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.injectAtlasEx);
+        const atlasEx = activeMuscle.exercises[idx];
+        if (!atlasEx) return;
+
+        let sessionToUse = targetSession;
+        if (!sessionToUse || isContinuation) {
+          if (!activeSession || isContinuation) {
+            activeSession = {
+              title: 'Treino Extra · Continuação',
+              matrixName: 'Continuação do Treino',
+              dayCode: '+',
+              exercises: [],
+            };
+            sessionKey = `extra_cont_${Date.now()}_${ctx.user.uid}`;
+          }
+          sessionToUse = activeSession;
+        }
+
+        const newEx = createSessionExerciseFromAtlas(atlasEx, activeMuscle, ctx);
+        sessionToUse.exercises.push(newEx);
+
+        currentExIndex = sessionToUse.exercises.length - 1;
+        executionLayout = 'focus';
+        showFocusDemo = true;
+        workoutScreen = 'active';
+
+        ctx.closeModal();
+        ctx.toast(`"${newEx.name}" adicionado com ${newEx.sets.length} séries e demonstração! 💪`, 'success');
+        renderWorkoutsTab(container, ctx);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  };
+
+  ctx.openModal(
+    isContinuation ? 'Continuar Treino — Escolher Exercício' : 'Adicionar Exercício ao Treino',
+    '<div></div>',
+    (modalBody) => renderPickerContent(modalBody)
+  );
 }
 
 export function renderWorkoutsTab(container, ctx) {
@@ -631,6 +793,9 @@ function renderWorkoutHomeScreen(container, ctx, session) {
         <button class="btn ${isPro ? 'btn-gold' : 'btn-emerald'} btn-full btn-lg mt-12" id="btn-start-workout">
           ${metrics.doneSets > 0 ? `Continuar Treino (${metrics.doneSets}/${metrics.totalSets})` : 'Iniciar Treino →'}
         </button>
+        <button class="btn-add-extra-ex" id="btn-home-add-ex" type="button">
+          + Adicionar Exercício neste Treino
+        </button>
       </section>
 
       <!-- Navegação Completa de Recursos do Treino -->
@@ -700,6 +865,10 @@ function renderWorkoutHomeScreen(container, ctx, session) {
     workoutScreen = 'active';
     renderWorkoutsTab(container, ctx);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  container.querySelector('#btn-home-add-ex')?.addEventListener('click', () => {
+    openAddExerciseToSessionModal(container, ctx, session, false);
   });
 
   const openCardio = () => {
@@ -918,6 +1087,10 @@ function renderFocusExerciseView(ex, idx, totalEx, session, metrics, isPro) {
       }
     </div>
 
+    <button class="btn-add-extra-ex" id="btn-add-session-ex" type="button">
+      + Adicionar Exercício (Escolher Parte do Corpo)
+    </button>
+
     ${
       !isLast && metrics.doneSets > 0
         ? `<button class="btn-text-subtle mt-12" id="btn-finish-workout-early">Encerrar e salvar treino agora (${metrics.doneSets} séries)</button>`
@@ -964,7 +1137,11 @@ function renderListExercisesView(session, metrics, isPro) {
         .join('')}
     </div>
 
-    <button class="btn ${isPro ? 'btn-gold' : 'btn-emerald'} btn-full btn-lg mt-16" id="btn-finish-workout">
+    <button class="btn-add-extra-ex mt-12" id="btn-add-session-ex" type="button">
+      + Adicionar Exercício (Escolher Parte do Corpo)
+    </button>
+
+    <button class="btn ${isPro ? 'btn-gold' : 'btn-emerald'} btn-full btn-lg mt-12" id="btn-finish-workout">
       Finalizar Treino (${metrics.doneSets}/${metrics.totalSets} séries)
     </button>
   `;
@@ -1415,6 +1592,10 @@ function bindActiveExecutionEvents(container, ctx, session) {
     }
   });
 
+  container.querySelector('#btn-add-session-ex')?.addEventListener('click', () => {
+    openAddExerciseToSessionModal(container, ctx, session, false);
+  });
+
   container.querySelector('#btn-finish-workout')?.addEventListener('click', () =>
     finishActiveWorkout(container, ctx, session)
   );
@@ -1609,6 +1790,7 @@ function finishActiveWorkout(container, ctx, session) {
 
   session.exercises.forEach((ex) => ex.sets.forEach((s) => (s.done = false)));
   activeSession = null;
+  sessionKey = '';
   currentExIndex = 0;
   workoutScreen = 'home';
 
@@ -1633,8 +1815,16 @@ function finishActiveWorkout(container, ctx, session) {
               </div>`
             : ''
         }
+        <button class="btn btn-emerald btn-full mt-14" id="btn-continue-extra-workout" type="button">
+          + Continuar Treino (Add Exercício por Parte do Corpo)
+        </button>
       </div>
-    `
+    `,
+    (modalBody) => {
+      modalBody.querySelector('#btn-continue-extra-workout')?.addEventListener('click', () => {
+        openAddExerciseToSessionModal(container, ctx, null, true);
+      });
+    }
   );
 
   ctx.refreshHeader();
