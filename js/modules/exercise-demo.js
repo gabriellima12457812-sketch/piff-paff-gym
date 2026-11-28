@@ -1,7 +1,6 @@
 /**
- * Piff Paff Gym — Execução Real de Estúdio (Leve, Fluida e 100% Nítida)
- * Transição suave via GPU entre Posição Inicial e Pico de Contração (músculo esmeralda),
- * iniciando apenas após o carregamento completo dos 2 quadros para nunca piscar ou sumir no iPhone.
+ * Piff Paff Gym — Execução Real de Estúdio (27 Exercícios Reais Distintos em Estúdio Escuro + Músculo Esmeralda)
+ * Transição leve via GPU entre Posição Inicial e Pico de Contração, iniciando apenas após decodificação dos 2 quadros.
  */
 
 let activeCleanupFns = new Set();
@@ -27,15 +26,26 @@ const MOTION_VECTORS = {
   pushup: { dy: '-3px', dx: '0px' },
   pulldown: { dy: '3px', dx: '0px' },
   row: { dy: '-2px', dx: '-2px' },
+  db_row: { dy: '-3px', dx: '0px' },
+  shrug: { dy: '-3px', dx: '0px' },
   lateral_raise: { dy: '-2px', dx: '0px' },
   shoulder_press: { dy: '-3px', dx: '0px' },
+  face_pull: { dy: '0px', dx: '-3px' },
   biceps_curl: { dy: '-2px', dx: '0px' },
+  db_curl: { dy: '-3px', dx: '0px' },
   triceps_ext: { dy: '3px', dx: '0px' },
   db_triceps: { dy: '-3px', dx: '0px' },
+  bench_dip: { dy: '-3px', dx: '0px' },
   squat: { dy: '3px', dx: '0px' },
+  bulgarian_lunge: { dy: '3px', dx: '0px' },
+  leg_ext: { dy: '-2px', dx: '0px' },
+  leg_curl: { dy: '-2px', dx: '0px' },
   hip_thrust: { dy: '-3px', dx: '0px' },
   rdl_hinge: { dy: '3px', dx: '0px' },
+  back_ext: { dy: '-3px', dx: '0px' },
   abs_core: { dy: '3px', dx: '0px' },
+  plank: { dy: '0px', dx: '0px' },
+  leg_raise: { dy: '-3px', dx: '0px' },
   calf_raise: { dy: '-4px', dx: '0px' },
 };
 
@@ -43,30 +53,57 @@ export function detectExerciseMotion(name = '', muscle = '') {
   const n = normalizeText(name);
   const m = normalizeText(muscle);
 
-  // 1. Regras prioritárias (exercícios compostos ou nomes que citam palavras de outros grupos)
+  // 1. Regras exatas de máxima prioridade (equipamento + movimento específicos)
   if (n.includes('panturrilha')) return 'calf_raise';
-  if (n.includes('elevacao de pernas')) return 'abs_core';
-  if (n.includes('crucifixo inverso') || n.includes('face pull') || n.includes('y-t-w')) return 'lateral_raise';
+  if (n.includes('elevacao de pernas')) return 'leg_raise';
+  if (n.includes('face pull') || n.includes('crucifixo inverso') || n.includes('y-t-w')) return 'face_pull';
   if (n.includes('supino') && n.includes('halter')) return 'db_bench_press';
   if (n.includes('supino')) return 'bench_press';
   if (n.includes('crossover') || n.includes('crucifixo') || n.includes('voador') || n.includes('peck deck') || n.includes('fly')) return 'chest_fly';
-  if (n.includes('desenvolvimento') || n.includes('arnold') || n.includes('flexao pike') || n.includes('militar')) return 'shoulder_press';
+  if (n.includes('desenvolvimento') || n.includes('arnold') || n.includes('militar')) return 'shoulder_press';
+  if (n.includes('flexao pike')) return 'pushup';
   if (n.includes('triceps') && n.includes('halter')) return 'db_triceps';
-  if (n.includes('flexao diamante') || n.includes('mergulho') || (n.includes('paralelas') && !m.includes('peito'))) return 'triceps_ext';
-  if (n.includes('slider') || n.includes('hamstring') || n.includes('nordica') || n.includes('flexora')) return 'rdl_hinge';
+  if (n.includes('flexao diamante') || n.includes('mergulho') || (n.includes('paralelas') && !m.includes('peito'))) return 'bench_dip';
+  if (n.includes('triceps')) return 'triceps_ext';
+  if (n.includes('encolhimento')) return 'shrug';
 
-  // 2. Cardio / Finishers metabólicos (nunca cair em supino)
+  // 2. Pernas específicas (máquinas & unilaterais antes de agachamento/stiff genérico)
+  if (n.includes('flexora') || n.includes('slider') || n.includes('hamstring') || n.includes('nordica')) return 'leg_curl';
+  if (n.includes('extensora') || n.includes('extensao de joelho')) return 'leg_ext';
+  if (
+    n.includes('bulgaro') ||
+    n.includes('passada') ||
+    n.includes('afundo') ||
+    n.includes('avanco') ||
+    n.includes('lunge') ||
+    n.includes('step-up') ||
+    n.includes('subida no caixote')
+  ) return 'bulgarian_lunge';
+
+  // 3. Lombar & Core específicos
+  if (n.includes('extensao lombar') || n.includes('banco romano') || n.includes('hiperextensao') || n.includes('superman') || n.includes('bird-dog')) return 'back_ext';
+  if (n.includes('prancha') || n.includes('vacuum') || n.includes('dead bug')) return 'plank';
+
+  // 4. Cardio / Finishers metabólicos
   if (n.includes('burpee') || n.includes('mountain climber')) return 'pushup';
   if (n.includes('pular corda') || (n.includes('corda') && m.includes('cardio')) || n.includes('corrida')) return 'calf_raise';
   if (n.includes('bike') || n.includes('esteira') || n.includes('hiit') || n.includes('eliptico')) return 'squat';
 
-  // 3. Mapeamento direto para os 14 pares reais de estúdio
+  // 5. Costas, Bíceps & demais exercícios
   if (n.includes('flexao')) return 'pushup';
   if (n.includes('puxada') || n.includes('barra fixa') || n.includes('pulldown') || n.includes('pullover') || n.includes('dead hang')) return 'pulldown';
-  if (n.includes('remada') || n.includes('serrote') || n.includes('cavalinho') || n.includes('encolhimento')) return 'row';
+  if (
+    n.includes('remada unilateral') ||
+    n.includes('serrote') ||
+    (n.includes('remada') && (n.includes('halter') || n.includes('mochila')))
+  ) return 'db_row';
+  if (n.includes('remada') || n.includes('cavalinho')) return 'row';
   if (n.includes('elevacao lateral') || n.includes('elevacao frontal')) return 'lateral_raise';
+  if (
+    n.includes('rosca') &&
+    (n.includes('halter') || n.includes('martelo') || n.includes('inclinada') || n.includes('concentrada') || n.includes('alternada') || n.includes('elastico'))
+  ) return 'db_curl';
   if (n.includes('rosca') || n.includes('curl')) return 'biceps_curl';
-  if (n.includes('triceps')) return 'triceps_ext';
   if (
     n.includes('hip thrust') ||
     n.includes('pelvica') ||
@@ -78,52 +115,20 @@ export function detectExerciseMotion(name = '', muscle = '') {
     n.includes('clamshell') ||
     n.includes('monster walk')
   ) return 'hip_thrust';
-  if (
-    n.includes('stiff') ||
-    n.includes('rdl') ||
-    n.includes('terra') ||
-    n.includes('lombar') ||
-    n.includes('superman') ||
-    n.includes('bird-dog') ||
-    n.includes('rack pull') ||
-    n.includes('good morning') ||
-    n.includes('hiperextensao')
-  ) return 'rdl_hinge';
-  if (
-    n.includes('agachamento') ||
-    n.includes('leg press') ||
-    n.includes('extensora') ||
-    n.includes('extensao de joelho') ||
-    n.includes('wall sit') ||
-    n.includes('passada') ||
-    n.includes('afundo') ||
-    n.includes('avanco') ||
-    n.includes('lunge') ||
-    n.includes('step-up') ||
-    n.includes('subida no caixote') ||
-    n.includes('sissy') ||
-    n.includes('hack') ||
-    n.includes('pistol')
-  ) return 'squat';
-  if (
-    n.includes('abdominal') ||
-    n.includes('crunch') ||
-    n.includes('vacuum') ||
-    n.includes('prancha') ||
-    n.includes('canivete') ||
-    n.includes('dead bug') ||
-    n.includes('twist')
-  ) return 'abs_core';
+  if (n.includes('stiff') || n.includes('rdl') || n.includes('terra') || n.includes('rack pull') || n.includes('good morning')) return 'rdl_hinge';
+  if (n.includes('agachamento') || n.includes('leg press') || n.includes('wall sit') || n.includes('sissy') || n.includes('hack') || n.includes('pistol')) return 'squat';
+  if (n.includes('abdominal') || n.includes('crunch') || n.includes('canivete') || n.includes('twist')) return 'abs_core';
 
-  // 4. Fallback por grupo muscular alvo
+  // 6. Fallback por grupo muscular alvo
   if (m.includes('peito')) return 'bench_press';
   if (m.includes('costas')) return 'pulldown';
-  if (m.includes('trapezio')) return 'row';
+  if (m.includes('trapezio')) return 'shrug';
   if (m.includes('ombro')) return 'lateral_raise';
-  if (m.includes('biceps') || m.includes('antebraco') || m.includes('braco')) return 'biceps_curl';
+  if (m.includes('biceps') || m.includes('antebraco') || m.includes('braco')) return 'db_curl';
   if (m.includes('triceps')) return 'triceps_ext';
   if (m.includes('gluteo')) return 'hip_thrust';
-  if (m.includes('posterior') || m.includes('lombar')) return 'rdl_hinge';
+  if (m.includes('posterior')) return 'rdl_hinge';
+  if (m.includes('lombar')) return 'back_ext';
   if (m.includes('panturrilha')) return 'calf_raise';
   if (m.includes('perna') || m.includes('quadriceps') || m.includes('cardio')) return 'squat';
   if (m.includes('abd') || m.includes('core')) return 'abs_core';
@@ -141,8 +146,8 @@ export function renderExerciseDemoMarkup(exerciseName, muscleName, compact = fal
   const vec = MOTION_VECTORS[motion] || { dy: '-3px', dx: '0px' };
   const ytUrl = buildYoutubeSearchUrl(exerciseName);
   const safeName = String(exerciseName).replace(/"/g, '&quot;');
-  const srcA = `./assets/demos/${motion}_a.jpg?v=4`;
-  const srcB = `./assets/demos/${motion}_b.jpg?v=4`;
+  const srcA = `./assets/demos/${motion}_a.jpg?v=5`;
+  const srcB = `./assets/demos/${motion}_b.jpg?v=5`;
 
   return `
     <div
