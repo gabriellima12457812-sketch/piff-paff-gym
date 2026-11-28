@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piff-paff-gym-v2.25.0';
+const CACHE_NAME = 'piff-paff-gym-v2.26.0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -8,6 +8,15 @@ const PRECACHE_ASSETS = [
   './vendor/chart.umd.min.js',
   './assets/atlas-front.jpg',
   './assets/atlas-back.jpg',
+  './assets/plate-sample.jpg',
+  './assets/match/p1.jpg',
+  './assets/match/p2.jpg',
+  './assets/match/p3.jpg',
+  './assets/match/p4.jpg',
+  './assets/match/p5.jpg',
+  './assets/match/p6.jpg',
+  './assets/match/p7.jpg',
+  './assets/match/p8.jpg',
   './assets/demos/abs_core_a.jpg?v=5',
   './assets/demos/abs_core_b.jpg?v=5',
   './assets/demos/back_ext_a.jpg?v=5',
@@ -77,6 +86,7 @@ const PRECACHE_ASSETS = [
   './js/modules/entitlements.js',
   './js/modules/workout-engine.js',
   './js/modules/cardio.js',
+  './js/modules/gym-match.js',
   './js/modules/atlas.js',
   './js/modules/exercise-demo.js',
   './js/modules/progress-hub.js',
@@ -86,6 +96,7 @@ const PRECACHE_ASSETS = [
   './js/modules/story-card.js',
   './js/modules/charts.js',
   './js/modules/nutrition.js',
+  './js/modules/plate-scanner.js',
   './js/modules/spotify.js',
   './js/modules/admin.js'
 ];

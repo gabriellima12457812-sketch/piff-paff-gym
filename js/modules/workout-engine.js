@@ -23,10 +23,15 @@ import {
   isCardioRunning,
   getCardioQuickSummary,
 } from './cardio.js';
+import {
+  renderGymMatchScreen,
+  getGymMatchSummary,
+  resetGymMatchView,
+} from './gym-match.js';
 
 let activeSession = null;
 let sessionKey = '';
-let workoutScreen = 'home'; // 'home' | 'active' | 'matrices' | 'custom' | 'builder' | 'cardio'
+let workoutScreen = 'home'; // 'home' | 'active' | 'matrices' | 'custom' | 'builder' | 'cardio' | 'match'
 let executionLayout = 'focus'; // 'focus' (1 por vez didático) | 'list'
 let showFocusDemo = true;
 let expandedListDemoIdx = null;
@@ -393,6 +398,10 @@ export function invalidateActiveSession() {
   sessionKey = '';
 }
 
+export function setWorkoutScreen(screen) {
+  workoutScreen = screen || 'home';
+}
+
 export function resetWorkoutRuntime() {
   activeSession = null;
   sessionKey = '';
@@ -404,6 +413,7 @@ export function resetWorkoutRuntime() {
   builderStep = 1;
   stopTimerInterval();
   resetCardioRuntime();
+  resetGymMatchView();
   timerState.totalSec = 60;
   timerState.remainingSec = 60;
 }
@@ -752,6 +762,13 @@ export function renderWorkoutsTab(container, ctx) {
     });
     return;
   }
+  if (workoutScreen === 'match') {
+    renderGymMatchScreen(container, ctx, () => {
+      workoutScreen = 'home';
+      renderWorkoutsTab(container, ctx);
+    });
+    return;
+  }
 
   renderWorkoutHomeScreen(container, ctx, session);
 }
@@ -774,6 +791,8 @@ function renderWorkoutHomeScreen(container, ctx, session) {
   const cardioList = Array.isArray(data.cardioSessions) ? data.cardioSessions : [];
   const totalCardioKm = cardioList.reduce((acc, s) => acc + (Number(s.distanceKm) || 0), 0);
   const liveCardio = getCardioQuickSummary();
+  const matchInfo = getGymMatchSummary(ctx);
+  const plateCount = Array.isArray(data.plateLogs) ? data.plateLogs.length : 0;
 
   container.innerHTML = `
     <div class="screen-enter">
@@ -884,6 +903,24 @@ function renderWorkoutHomeScreen(container, ctx, session) {
 
       <!-- Navegação Completa de Recursos do Treino -->
       <div class="nav-list-group">
+        <button class="nav-row-card" id="btn-goto-plate">
+          <div class="nav-row-icon icon-emerald">📸</div>
+          <div class="nav-row-body">
+            <strong>Foto do Prato (Calorias & Macros)</strong>
+            <span>${plateCount ? `${plateCount} prato(s) analisado(s) · Soma proteína na meta` : 'Tire foto da refeição e calcule calorias e proteína'}</span>
+          </div>
+          <span class="nav-row-chevron">›</span>
+        </button>
+
+        <button class="nav-row-card" id="btn-goto-match">
+          <div class="nav-row-icon icon-rose">💘</div>
+          <div class="nav-row-body">
+            <strong>Gym Match (Namoro & Parceiro Fitness)</strong>
+            <span>${matchInfo.matchCount ? `${matchInfo.matchCount} match(es) ativo(s) · Abrir chat e perfis` : 'Conheça pessoas da academia, dê match e converse'}</span>
+          </div>
+          <span class="nav-row-chevron">›</span>
+        </button>
+
         <button class="nav-row-card" id="btn-goto-cardio">
           <div class="nav-row-icon icon-emerald">🏃</div>
           <div class="nav-row-body">
@@ -963,6 +1000,16 @@ function renderWorkoutHomeScreen(container, ctx, session) {
   container.querySelector('#btn-corner-cardio')?.addEventListener('click', openCardio);
   container.querySelector('#btn-stat-cardio')?.addEventListener('click', openCardio);
   container.querySelector('#btn-goto-cardio')?.addEventListener('click', openCardio);
+
+  container.querySelector('#btn-goto-plate')?.addEventListener('click', () => {
+    if (typeof ctx.openPlateScanner === 'function') ctx.openPlateScanner();
+  });
+
+  container.querySelector('#btn-goto-match')?.addEventListener('click', () => {
+    workoutScreen = 'match';
+    renderWorkoutsTab(container, ctx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   container.querySelector('#btn-goto-matrices')?.addEventListener('click', () => {
     workoutScreen = 'matrices';

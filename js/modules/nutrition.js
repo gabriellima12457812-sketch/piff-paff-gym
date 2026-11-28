@@ -5,11 +5,18 @@
 
 import { APP_CONFIG } from '../config.js';
 import { TIPS_LIBRARY } from '../data/tips.js';
+import { renderPlateScannerView } from './plate-scanner.js';
 
-let nutView = 'daily'; // 'daily' | 'tips'
+let nutView = 'daily'; // 'daily' | 'plate' | 'tips'
 let tipLocationFilter = 'all';
 let tipCategoryFilter = 'Todas';
 let tipSearchQuery = '';
+
+export function setNutritionView(view) {
+  if (view === 'daily' || view === 'plate' || view === 'tips') {
+    nutView = view;
+  }
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -68,17 +75,20 @@ export function renderNutritionTab(container, ctx) {
   container.innerHTML = `
     <div class="screen-enter">
       <div class="screen-head">
-        <h1 class="screen-title">Nutrição & Dicas</h1>
+        <h1 class="screen-title">Nutrição & Prato</h1>
         <p class="screen-sub">Calculado para seu peso atual (${weightKg.toFixed(1)} kg).</p>
       </div>
 
       <div class="segmented-control full-seg mb-16">
-        <button class="seg-btn ${nutView === 'daily' ? 'active' : ''}" data-nview="daily">💧 Água & Proteína</button>
-        <button class="seg-btn ${nutView === 'tips' ? 'active' : ''}" data-nview="tips">📚 Dicas (${TIPS_LIBRARY.length})</button>
+        <button class="seg-btn ${nutView === 'daily' ? 'active' : ''}" data-nview="daily">💧 Metas</button>
+        <button class="seg-btn ${nutView === 'plate' ? 'active' : ''}" data-nview="plate">📸 Foto Prato</button>
+        <button class="seg-btn ${nutView === 'tips' ? 'active' : ''}" data-nview="tips">📚 Dicas</button>
       </div>
 
       ${
-        nutView === 'daily'
+        nutView === 'plate'
+          ? `<div id="plate-scanner-mount"></div>`
+          : nutView === 'daily'
           ? `
             <!-- HIDRATAÇÃO (35 ml/kg) -->
             <section class="card mb-16">
@@ -185,6 +195,13 @@ export function renderNutritionTab(container, ctx) {
       }
     </div>
   `;
+
+  if (nutView === 'plate') {
+    const mount = container.querySelector('#plate-scanner-mount');
+    if (mount) {
+      renderPlateScannerView(mount, ctx, () => renderNutritionTab(container, ctx));
+    }
+  }
 
   bindNutritionEvents(container, ctx, waterTargetMl, proteinTargetG);
 }

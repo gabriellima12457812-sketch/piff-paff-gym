@@ -3456,3 +3456,872 @@ select {
 .mt-6 {
   margin-top: 6px;
 }
+
+/* ============================================================================
+   MÓDULO FOTO DO PRATO (SCANNER NUTRICIONAL) & GYM MATCH (NAMORO FITNESS)
+   ============================================================================ */
+
+.icon-rose {
+  background: rgba(244, 63, 94, 0.15);
+  color: #fb7185;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.pill-rose {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+/* --- Plate Scanner --- */
+.plate-today-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.plate-today-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plate-today-tile span {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.plate-today-tile strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.plate-empty-dropzone {
+  border: 1.5px dashed rgba(16, 185, 129, 0.45);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), rgba(18, 18, 21, 0.7));
+  padding: 26px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.plate-camera-ring {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 4px;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+}
+
+.plate-empty-dropzone strong {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.plate-empty-dropzone span {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  max-width: 280px;
+}
+
+.plate-capture-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.plate-sample-btn {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  color: #fcd34d;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+.plate-sample-btn:active {
+  transform: scale(0.98);
+}
+
+.plate-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  background: #09090b;
+  aspect-ratio: 4 / 3;
+}
+
+.plate-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.plate-scan-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes plateScanBeam {
+  0% { top: 6%; }
+  50% { top: 88%; }
+  100% { top: 6%; }
+}
+
+.plate-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #34d399;
+  box-shadow: 0 0 18px 4px rgba(16, 185, 129, 0.85);
+  animation: plateScanBeam 1.2s ease-in-out infinite;
+}
+
+.plate-scan-badge {
+  background: rgba(9, 9, 11, 0.88);
+  border: 1px solid var(--emerald);
+  color: #6ee7b7;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.plate-score-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(9, 9, 11, 0.88);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  color: #e4e4e7;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.plate-score-badge.score-high strong { color: #34d399; }
+.plate-score-badge.score-mid strong { color: #fbbf24; }
+.plate-score-badge.score-low strong { color: #fb7185; }
+
+.plate-retake-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(9, 9, 11, 0.84);
+  border: 1px solid var(--border-strong);
+  color: #f4f4f5;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.plate-ai-note {
+  margin: 0;
+  font-size: 12px;
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+.plate-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.plate-macro-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 9px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.plate-macro-box span {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.plate-macro-box strong {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.plate-macro-box small {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.plate-macro-box.macro-kcal strong { color: #34d399; }
+.plate-macro-box.macro-prot strong { color: #fbbf24; }
+.plate-macro-box.macro-carb strong { color: #60a5fa; }
+.plate-macro-box.macro-fat strong { color: #fb7185; }
+
+.plate-verdict {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.plate-foods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.plate-food-chip {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.plate-food-chip.active {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.52);
+}
+
+.plate-food-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.plate-food-ico {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.plate-food-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.plate-food-info strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-food-info span {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.plate-portion-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 0 6px 6px;
+}
+
+.plate-portion-btn {
+  padding: 4px 0;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(9, 9, 11, 0.65);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.plate-portion-btn.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #04130d;
+}
+
+.plate-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plate-log-card {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px;
+}
+
+.plate-log-thumb {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.plate-log-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plate-log-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.plate-log-top strong {
+  font-size: 13.5px;
+}
+
+.plate-log-macros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.plate-log-items {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plate-log-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+.plate-del-btn {
+  background: transparent;
+  border: none;
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 4px;
+}
+
+/* --- Gym Match (Namoro & Conexões Fitness) --- */
+.match-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.match-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.35;
+  background: #09090b;
+  overflow: hidden;
+}
+
+.match-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.match-photo-top-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.match-compat-pill {
+  background: rgba(16, 185, 129, 0.9);
+  color: #03150e;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.match-dist-pill {
+  background: rgba(9, 9, 11, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.match-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  display: inline-block;
+}
+
+.match-photo-gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 16px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(9, 9, 11, 0.75) 45%, rgba(9, 9, 11, 0.96) 100%);
+}
+
+.match-intent-badge {
+  display: inline-flex;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(244, 63, 94, 0.22);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.match-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.match-name span {
+  font-weight: 600;
+  color: #d4d4d8;
+}
+
+.match-submeta {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #a7f3d0;
+  font-weight: 600;
+}
+
+.match-card-body {
+  padding: 14px 16px 16px;
+}
+
+.match-bio {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: #d4d4d8;
+  line-height: 1.45;
+}
+
+.match-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.match-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.match-actions-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.match-act-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 6px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.match-act-btn:active {
+  transform: scale(0.95);
+}
+
+.match-act-btn span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.match-act-btn small {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.match-act-btn.act-pass {
+  color: #a1a1aa;
+}
+
+.match-act-btn.act-super {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.match-act-btn.act-like {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: rgba(244, 63, 94, 0.55);
+  color: #fda4af;
+}
+
+.match-queue-hint {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.match-empty-card {
+  text-align: center;
+  padding: 28px 18px;
+}
+
+.match-empty-ico {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.match-empty-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.match-list-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  color: inherit;
+}
+
+.match-list-avatar-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.match-list-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid rgba(244, 63, 94, 0.55);
+}
+
+.match-avatar-online {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #10b981;
+  border: 2px solid var(--bg-surface);
+}
+
+.match-list-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.match-list-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.match-list-head strong {
+  font-size: 14.5px;
+}
+
+.match-list-preview {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.match-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+}
+
+.match-toggle-row strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.match-toggle-row span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.match-toggle-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: #10b981;
+}
+
+/* --- Chat do Gym Match --- */
+.match-chat-head-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.match-chat-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1.5px solid var(--emerald);
+}
+
+.match-chat-head-user strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.match-chat-head-user span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.match-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 240px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.match-chat-system {
+  align-self: center;
+  font-size: 11.5px;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  border-radius: 999px;
+  padding: 5px 12px;
+  text-align: center;
+}
+
+.match-bubble {
+  max-width: 82%;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.match-bubble p {
+  margin: 0;
+}
+
+.match-bubble span {
+  display: block;
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 3px;
+  text-align: right;
+}
+
+.match-bubble.bubble-me {
+  align-self: flex-end;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #ecfdf5;
+  border-bottom-right-radius: 4px;
+}
+
+.match-bubble.bubble-them {
+  align-self: flex-start;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.match-icebreakers {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.match-ice-btn {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #a7f3d0;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.match-chat-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.match-chat-input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- Modal comemorativo DEU GYM MATCH --- */
+.match-celebrate-modal {
+  text-align: center;
+  padding: 6px 0;
+}
+
+.match-celebrate-avatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.match-celeb-me {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #03150e;
+  font-size: 24px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #6ee7b7;
+}
+
+.match-celeb-them {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2.5px solid #fb7185;
+}
+
+.match-celeb-heart {
+  font-size: 28px;
+}
+
+.match-celebrate-modal h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.match-celebrate-modal p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+

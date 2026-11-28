@@ -123,6 +123,15 @@ export function renderProfileTab(container, ctx) {
             : ''
         }
 
+        <button class="nav-row-card" id="btn-prof-gym-match">
+          <div class="nav-row-icon icon-rose">💘</div>
+          <div class="nav-row-body">
+            <strong>Gym Match (Namoro Fitness)</strong>
+            <span>Conectar com pessoas da academia, dar match e conversar</span>
+          </div>
+          <span class="nav-row-chevron">›</span>
+        </button>
+
         <button class="nav-row-card" id="btn-prof-edit">
           <div class="nav-row-icon icon-neutral">✏️</div>
           <div class="nav-row-body">
@@ -183,6 +192,10 @@ export function renderProfileTab(container, ctx) {
     profileScreen = 'admin';
     renderProfileTab(container, ctx);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  container.querySelector('#btn-prof-gym-match')?.addEventListener('click', () => {
+    if (typeof ctx.openGymMatch === 'function') ctx.openGymMatch();
   });
 
   container.querySelector('#btn-prof-edit')?.addEventListener('click', () => {

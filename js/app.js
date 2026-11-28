@@ -11,6 +11,7 @@ import {
   renderWorkoutsTab,
   resetWorkoutRuntime,
   invalidateActiveSession,
+  setWorkoutScreen,
 } from './modules/workout-engine.js';
 import { renderAtlasTab } from './modules/atlas.js';
 import { stopAllDemoVideos } from './modules/exercise-demo.js';
@@ -19,7 +20,7 @@ import {
   resetProgressScreen,
   setProgressScreen,
 } from './modules/progress-hub.js';
-import { renderNutritionTab } from './modules/nutrition.js';
+import { renderNutritionTab, setNutritionView } from './modules/nutrition.js';
 import {
   renderSpotifyTab,
   syncSpotifyMiniPlayer,
@@ -188,6 +189,20 @@ function buildContext() {
       activeData.spotify.miniPlayerOpen = true;
       storage.saveUserData(activeUser.uid, activeData);
       syncSpotifyMiniPlayer(buildContext());
+    },
+    openGymMatch() {
+      activeTab = 'workouts';
+      setWorkoutScreen('match');
+      renderBottomNav();
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    openPlateScanner() {
+      activeTab = 'nutrition';
+      setNutritionView('plate');
+      renderBottomNav();
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     onSessionChanged(targetTab = 'workouts') {
       resetWorkoutRuntime();

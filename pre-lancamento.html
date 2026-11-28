@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Piff Paff Gym — Acesso Antecipado Grátis (Pré-Lançamento)</title>
+  <meta name="description" content="Treinos prontos para academia e casa, execução certa com atletas reais, Foto do Prato com macros e Gym Match. De R$ 14,90 por R$ 0,00 apenas no pré-lançamento." />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181d;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b;
+      --rose: #f43f5e;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding-bottom: 94px;
+      background:
+        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(16, 185, 129, 0.13), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Promo Bar */
+    .top-banner {
+      background: linear-gradient(90deg, #064e3b, #059669, #064e3b);
+      color: #ecfdf5;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      letter-spacing: 0.01em;
+    }
+    .top-banner del {
+      opacity: 0.72;
+      margin: 0 4px;
+      font-weight: 600;
+    }
+    .top-banner strong {
+      color: #fef08a;
+      font-weight: 900;
+    }
+
+    /* Container */
+    .wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #03150e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+    }
+    .nav-login {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 26px;
+      text-align: center;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: var(--emerald-bright);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 auto 14px;
+      font-size: clamp(29px, 7.2vw, 42px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      max-width: 580px;
+    }
+    .hero h1 span {
+      color: var(--emerald-bright);
+    }
+    .hero-sub {
+      margin: 0 auto 20px;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .hero-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    /* Buttons */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 400px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.34);
+      transition: transform 150ms ease, filter 150ms ease;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+    .cta-btn:hover { filter: brightness(1.06); }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cta-micro {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .cta-micro strong { color: var(--emerald-bright); }
+
+    /* Hero Mockup Showcase */
+    .hero-showcase {
+      margin: 26px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .showcase-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 3 / 4;
+    }
+    .showcase-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .showcase-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 26px 8px 8px;
+      background: linear-gradient(180deg, transparent, rgba(9, 9, 11, 0.94));
+      font-size: 11px;
+      font-weight: 800;
+      text-align: left;
+      color: #f4f4f5;
+    }
+    .showcase-cap span {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+    }
+
+    /* Section Header */
+    section.block {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      margin: 0 0 10px;
+      font-size: clamp(23px, 5.5vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .sec-desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Feature Numbered Cards (01 / 02 / 03 / 04) */
+    .feature-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .feature-media {
+      position: relative;
+      height: 210px;
+      background: #09090b;
+      overflow: hidden;
+    }
+    .feature-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    .feature-media-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.84);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--emerald-bright);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .feature-body {
+      padding: 18px 20px 20px;
+    }
+    .feature-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .feature-body h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .feature-body p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Mini Grid ("E ainda tem mais") */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .extra-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .extra-ico {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .extra-tile strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+    .extra-tile span {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    /* Steps ("Como funciona") */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .step-num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--emerald-bright);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .step-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Offer & Registration Box */
+    .offer-card {
+      background: linear-gradient(180deg, #131c18 0%, #121216 42%);
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      box-shadow: 0 24px 64px rgba(16, 185, 129, 0.14);
+    }
+    .offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .price-old {
+      font-size: 16px;
+      color: var(--muted);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+    .price-discount {
+      background: #10b981;
+      color: #03150e;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .price-free {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #ffffff;
+      margin: 2px 0 6px;
+    }
+    .price-free span {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      letter-spacing: 0;
+    }
+    .price-note {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 12px;
+    }
+    @media (max-width: 520px) {
+      .check-list { grid-template-columns: 1fr; }
+    }
+    .check-list li {
+      font-size: 13.5px;
+      color: #e4e4e7;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .check-list li::before {
+      content: '✓';
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald-bright);
+      font-weight: 900;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Form */
+    .reg-form {
+      background: rgba(9, 9, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reg-form-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .reg-form-sub {
+      margin: -6px 0 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #d4d4d8;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .no-card-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Unlocked Access Panel */
+    .unlocked-box {
+      display: none;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid var(--emerald);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .unlocked-box.show { display: block; }
+    .unlocked-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #03150e;
+      font-size: 28px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .unlocked-box h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .unlocked-box p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: #d1fae5;
+    }
+    .unlocked-code {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.72);
+      border: 1px dashed var(--emerald-bright);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .unlocked-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Trust Badges */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    @media (max-width: 520px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .trust-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e4e4e7;
+    }
+    .trust-pill span {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: '+';
+      font-size: 18px;
+      color: var(--emerald-bright);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 18px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(12, 12, 16, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sticky-price strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--emerald-bright);
+      line-height: 1.1;
+    }
+    .sticky-price span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sticky-price del {
+      opacity: 0.75;
+    }
+    .sticky-cta {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de pré-lançamento no topo -->
+  <div class="top-banner">
+    🔥 Pré-lançamento grátis por tempo limitado: De <del>R$ 14,90/mês</del> por <strong>R$ 0,00</strong> — sem cobrar nada!
+  </div>
+
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-mark">PP</span>
+        <span>Piff Paff Gym</span>
+      </a>
+      <a href="./index.html" class="nav-login">Entrar no App</a>
+    </div>
+  </header>
+
+  <main id="topo" class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="eyebrow-pill">⚡ Acesso Antecipado · Lote Pré-Lançamento Liberado</div>
+      <h1>Chegou na academia e não sabe o que treinar? <span>O app te mostra tudo pronto.</span></h1>
+      <p class="hero-sub">
+        Treinos prontos pra academia e pra casa, execução certa com atletas reais, Atlas anatômico interativo, Foto do Prato com calorias e Gym Match.
+      </p>
+
+      <div class="hero-chips">
+        <span class="hero-chip">🏋️ Academia ou Casa</span>
+        <span class="hero-chip">📸 Foto do Prato (Macros)</span>
+        <span class="hero-chip">💘 Gym Match Fitness</span>
+        <span class="hero-chip">⚡ Iniciante ao Pro</span>
+      </div>
+
+      <a href="#cadastro" class="cta-btn">Quero meu acesso grátis agora →</a>
+      <p class="cta-micro">De <del>R$ 14,90</del> por <strong>R$ 0,00 apenas no pré-lançamento</strong> · Sem cartão</p>
+
+      <!-- Vitrine visual real do app -->
+      <div class="hero-showcase">
+        <div class="showcase-card">
+          <img src="./assets/atlas-front.jpg" alt="Atlas Anatômico Real" />
+          <div class="showcase-cap"><span>ATLAS REAL</span>Toque no músculo</div>
+        </div>
+        <div class="showcase-card">
+          <img src="./assets/demos/bench_press_a.jpg" alt="Execução em movimento" />
+          <div class="showcase-cap"><span>EXECUÇÃO PRO</span>Atleta em estúdio</div>
+        </div>
+        <div class="showcase-card">
+          <img src="./assets/plate-sample.jpg" alt="Foto do Prato com macros" />
+          <div class="showcase-cap"><span>FOTO DO PRATO</span>Kcal & Proteína</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DENTRO DO APP -->
+    <section class="block">
+      <div class="sec-kicker">Dentro do app</div>
+      <h2 class="sec-title">Veja tudo que já vem liberado pra você</h2>
+      <p class="sec-desc">Sem enrolação: abra o celular, veja seu treino do dia e execute com técnica profissional.</p>
+
+      <div class="feature-stack">
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="./assets/demos/squat_a.jpg" alt="Treino pronto do dia" />
+            <span class="feature-media-tag">4 Matrizes Pro · A/B/C/D</span>
+          </div>
+          <div class="feature-body">
+            <div class="feature-num">01 / TREINO PRONTO</div>
+            <h3>O treino de hoje já tá pronto</h3>
+            <p>Escolha Academia, Casa ou Híbrido e seu nível (Iniciante, Intermediário ou Atleta Pro). O app monta séries, repetições, carga sugerida e descanso automaticamente.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="./assets/atlas-front.jpg" alt="Atlas muscular e execução certa" />
+            <span class="feature-media-tag">27 Demonstrações Reais</span>
+          </div>
+          <div class="feature-body">
+            <div class="feature-num">02 / EXECUÇÃO CERTA</div>
+            <h3>Veja o movimento certo e onde o músculo pega</h3>
+            <p>Cada exercício mostra o movimento real em estúdio com destaque luminoso esmeralda e dica biomecânica. No Atlas, toque em qualquer músculo do corpo pra ver os melhores exercícios.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="./assets/plate-sample.jpg" alt="Scanner de Foto do Prato" />
+            <span class="feature-media-tag">Novo · Scanner Nutricional</span>
+          </div>
+          <div class="feature-body">
+            <div class="feature-num">03 / FOTO DO PRATO & EVOLUÇÃO</div>
+            <h3>Anote cargas e tire foto do seu prato</h3>
+            <p>Marque a série e o descanso dispara sozinho com aviso no celular. Na Nutrição, tire foto do prato para estimar calorias, proteína, carboidratos e somar na sua meta diária.</p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-media">
+            <img src="./assets/match/p1.jpg" alt="Gym Match e Corrida" />
+            <span class="feature-media-tag">Novo · Gym Match & Corrida GPS</span>
+          </div>
+          <div class="feature-body">
+            <div class="feature-num">04 / CORRIDA & GYM MATCH</div>
+            <h3>Rastreie cardio e encontre sua dupla na academia</h3>
+            <p>Conte com módulo dedicado de Corrida & Caminhada (GPS, pace e calorias) e o Gym Match para conhecer pessoas focadas em treino — seja para namoro fitness ou parceiro de treino.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- E AINDA TEM MAIS -->
+    <section class="block">
+      <div class="sec-kicker">E ainda tem mais</div>
+      <h2 class="sec-title">Um ecossistema completo no seu bolso</h2>
+      <div class="extras-grid">
+        <div class="extra-tile">
+          <span class="extra-ico">🏠</span>
+          <strong>Treino em Casa</strong>
+          <span>Troque para o modo Casa em 1 toque e treine sem aparelhos.</span>
+        </div>
+        <div class="extra-tile">
+          <span class="extra-ico">⚡</span>
+          <strong>Monte seu Treino</strong>
+          <span>Crie treinos personalizados escolhendo por parte do corpo.</span>
+        </div>
+        <div class="extra-tile">
+          <span class="extra-ico">💧</span>
+          <strong>Água & Proteína</strong>
+          <span>Metas automáticas calculadas pelo seu peso (35ml/kg e 2g/kg).</span>
+        </div>
+        <div class="extra-tile">
+          <span class="extra-ico">📶</span>
+          <strong>Funciona sem Internet</strong>
+          <span>Instalado no celular, abre em tela cheia mesmo sem sinal.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="block">
+      <div class="sec-kicker">É rápido</div>
+      <h2 class="sec-title">Como receber o app grátis agora</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <strong>Faça seu cadastro</strong>
+          <p>Preencha seu nome e contato abaixo em 15 segundos. Não pedimos cartão e não cobramos nada.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <strong>Liberação na hora</strong>
+          <p>Assim que enviar, seu acesso antecipado de R$ 0,00 é liberado imediatamente na tela.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <strong>Coloque no celular</strong>
+          <p>No iPhone ou Android, o app fica com ícone na tela inicial em tela cheia. Não precisa de loja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA PRÉ-LANÇAMENTO + CADASTRO -->
+    <section id="cadastro" class="block">
+      <div class="sec-kicker">Acesso antecipado · Pré-lançamento</div>
+      <h2 class="sec-title">Garanta grátis antes do lançamento oficial</h2>
+      <p class="sec-desc">Quem entrar agora no pré-lançamento testa o app completo sem pagar nada.</p>
+
+      <div class="offer-card">
+        <span class="offer-badge">🎁 ACESSO ANTECIPADO · ZERO COBRANÇA</span>
+        <div class="price-row">
+          <span class="price-old">De R$ 14,90/mês</span>
+          <span class="price-discount">-100% GRÁTIS</span>
+        </div>
+        <div class="price-free">R$ 0,00 <span>/ apenas no pré-lançamento</span></div>
+        <p class="price-note">Sem cartão de crédito · Sem cobrança automática · Acesso completo liberado</p>
+
+        <ul class="check-list">
+          <li>4 Matrizes Pro (Academia, Casa e Híbrido)</li>
+          <li>Atlas Anatômico Interativo Real</li>
+          <li>27 Demonstrações de Execução Pro</li>
+          <li>Foto do Prato com Calorias & Macros</li>
+          <li>Gym Match (Namoro & Parceiro Fitness)</li>
+          <li>Corrida & Caminhada com GPS e Pace</li>
+          <li>Metas de Água, Proteína e Evolução</li>
+          <li>Instalação direta no iPhone e Android</li>
+        </ul>
+
+        <!-- Formulário -->
+        <form id="prelaunch-form" class="reg-form">
+          <h3 class="reg-form-title">Faça seu cadastro e receba o app agora</h3>
+          <p class="reg-form-sub">Preencha seus dados para liberar o acesso gratuito na hora:</p>
+
+          <div class="field">
+            <label for="lead-name">Seu nome</label>
+            <input type="text" id="lead-name" name="name" required placeholder="Ex: Gabriel Silva" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="lead-email">Seu melhor e-mail</label>
+            <input type="email" id="lead-email" name="email" required placeholder="Ex: voce@email.com" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="lead-phone">WhatsApp (com DDD)</label>
+            <input type="tel" id="lead-phone" name="phone" required placeholder="Ex: (11) 99999-9999" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="lead-goal">Seu objetivo principal</label>
+            <select id="lead-goal" name="goal">
+              <option value="hipertrofia">Ganhar massa muscular (Hipertrofia)</option>
+              <option value="emagrecer">Definir / Perder gordura</option>
+              <option value="casa">Treinar em casa sem aparelhos</option>
+              <option value="pro">Treino avançado (Atleta Pro / FST-7)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cta-btn" style="max-width:none;">
+            🚀 Cadastrar Grátis e Receber o App →
+          </button>
+
+          <div class="no-card-strip">
+            <span>🔒 100% Gratuito</span>
+            <span>💳 Sem cartão</span>
+            <span>⚡ Acesso na hora</span>
+          </div>
+        </form>
+
+        <!-- Painel de Sucesso após Cadastro -->
+        <div id="unlocked-box" class="unlocked-box">
+          <div class="unlocked-icon">✓</div>
+          <h3 id="unlocked-title">Acesso Antecipado Liberado!</h3>
+          <p id="unlocked-desc">Seu cadastro foi confirmado com sucesso no pré-lançamento grátis (De R$ 14,90 por R$ 0,00).</p>
+          <div class="unlocked-code">🎟️ PASSE ATIVO: PRE-LANCAMENTO-0</div>
+          <div class="unlocked-actions">
+            <a href="./index.html" class="cta-btn" style="max-width:none;">⚡ Abrir o Piff Paff Gym Agora →</a>
+            <a href="./instalar.html" class="cta-secondary">🍎 Instalar na Tela Inicial (iPhone / Android)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-pill"><span>🎁</span>R$ 0,00 no pré-lançamento</div>
+        <div class="trust-pill"><span>⚡</span>Liberação imediata</div>
+        <div class="trust-pill"><span>📱</span>iPhone e Android</div>
+        <div class="trust-pill"><span>🔒</span>Sem pedir cartão</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block">
+      <div class="sec-kicker">Dúvidas</div>
+      <h2 class="sec-title">Perguntas frequentes</h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>É realmente grátis? Vai cobrar R$ 14,90 depois?</summary>
+          <p>No pré-lançamento é 100% gratuito (R$ 0,00) e você não informa cartão de crédito nem Pix. Não existe nenhuma cobrança escondida.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Preciso baixar na App Store ou Play Store?</summary>
+          <p>Não! Assim que fizer o cadastro, você recebe o botão para abrir o app na hora e instalar direto na tela inicial do celular com ícone em tela cheia.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Funciona no iPhone e no Android?</summary>
+          <p>Sim! Funciona perfeitamente no iPhone (inclusive com instalador 1-toque para tela cheia) e no Android pelo Chrome.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Sou iniciante. O app serve pra mim?</summary>
+          <p>Serve sim! Você escolhe o modo Iniciante em 1 toque e o app ajusta o volume de séries, mostra a execução real de cada exercício e indica onde o músculo trabalha.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Funciona mesmo se a internet da academia cair?</summary>
+          <p>Sim! Depois de abrir a primeira vez, os treinos, o Atlas e as demonstrações ficam salvos no celular para funcionar mesmo sem sinal.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Piff Paff Gym</strong> · Acesso Antecipado Pré-Lançamento</p>
+      <p>Antes de iniciar qualquer programa de exercícios, consulte um médico ou profissional de educação física.</p>
+      <p>© 2026 Piff Paff Gym · Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <!-- Barra fixa inferior -->
+  <div class="sticky-bar" id="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-price">
+        <strong>R$ 0,00</strong>
+        <span>Pré-lançamento · De <del>R$ 14,90</del></span>
+      </div>
+      <a href="#cadastro" class="sticky-cta" id="sticky-cta-btn">Garantir Grátis →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'piff_paff_prelaunch_leads_v1';
+      const form = document.getElementById('prelaunch-form');
+      const unlocked = document.getElementById('unlocked-box');
+      const unlockedTitle = document.getElementById('unlocked-title');
+      const unlockedDesc = document.getElementById('unlocked-desc');
+      const stickyBtn = document.getElementById('sticky-cta-btn');
+
+      function showUnlocked(lead) {
+        const firstName = String(lead.name || 'Atleta').trim().split(' ')[0];
+        if (form) form.style.display = 'none';
+        if (unlockedTitle) unlockedTitle.textContent = `Acesso Liberado, ${firstName}!`;
+        if (unlockedDesc) {
+          unlockedDesc.textContent = `Seu cadastro (${lead.email}) está garantido no pré-lançamento grátis — De R$ 14,90 por R$ 0,00, sem cobrança.`;
+        }
+        if (unlocked) unlocked.classList.add('show');
+        if (stickyBtn) {
+          stickyBtn.textContent = 'Abrir App Agora →';
+          stickyBtn.setAttribute('href', './index.html');
+        }
+      }
+
+      // Se já cadastrou nesse dispositivo, mostra o acesso liberado imediatamente
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved) && saved.length > 0) {
+          showUnlocked(saved[saved.length - 1]);
+        }
+      } catch {}
+
+      form?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const lead = {
+          name: String(fd.get('name') || '').trim(),
+          email: String(fd.get('email') || '').trim().toLowerCase(),
+          phone: String(fd.get('phone') || '').trim(),
+          goal: String(fd.get('goal') || 'hipertrofia'),
+          createdAt: new Date().toISOString(),
+          plan: 'PRE-LANCAMENTO-GRATIS-0',
+        };
+        if (!lead.name || !lead.email) return;
+
+        try {
+          const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          const list = Array.isArray(prev) ? prev : [];
+          list.push(lead);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch {}
+
+        showUnlocked(lead);
+        unlocked?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+  </script>
+</body>
+</html>
