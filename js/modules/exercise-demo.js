@@ -31,6 +31,7 @@ const MOTION_VECTORS = {
   shoulder_press: { dy: '-3px', dx: '0px' },
   biceps_curl: { dy: '-2px', dx: '0px' },
   triceps_ext: { dy: '3px', dx: '0px' },
+  db_triceps: { dy: '-3px', dx: '0px' },
   squat: { dy: '3px', dx: '0px' },
   hip_thrust: { dy: '-3px', dx: '0px' },
   rdl_hinge: { dy: '3px', dx: '0px' },
@@ -50,6 +51,7 @@ export function detectExerciseMotion(name = '', muscle = '') {
   if (n.includes('supino')) return 'bench_press';
   if (n.includes('crossover') || n.includes('crucifixo') || n.includes('voador') || n.includes('peck deck') || n.includes('fly')) return 'chest_fly';
   if (n.includes('desenvolvimento') || n.includes('arnold') || n.includes('flexao pike') || n.includes('militar')) return 'shoulder_press';
+  if (n.includes('triceps') && n.includes('halter')) return 'db_triceps';
   if (n.includes('flexao diamante') || n.includes('mergulho') || (n.includes('paralelas') && !m.includes('peito'))) return 'triceps_ext';
   if (n.includes('slider') || n.includes('hamstring') || n.includes('nordica') || n.includes('flexora')) return 'rdl_hinge';
 

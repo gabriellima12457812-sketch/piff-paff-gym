@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piff-paff-gym-v2.21.0';
+const CACHE_NAME = 'piff-paff-gym-v2.22.0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -38,6 +38,8 @@ const PRECACHE_ASSETS = [
   './assets/demos/squat_b.jpg?v=4',
   './assets/demos/triceps_ext_a.jpg?v=4',
   './assets/demos/triceps_ext_b.jpg?v=4',
+  './assets/demos/db_triceps_a.jpg?v=4',
+  './assets/demos/db_triceps_b.jpg?v=4',
   './icons/favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
