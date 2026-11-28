@@ -15,7 +15,7 @@ import {
   buildAdaptiveWorkout,
   buildCustomWorkoutSession,
 } from '../data/workouts.js';
-import { renderExerciseDemoMarkup, mountDemoVideos } from './exercise-demo.js';
+import { renderExerciseDemoMarkup, mountDemoVideos, detectExerciseMotion } from './exercise-demo.js';
 import { ATLAS_MUSCLES } from './atlas.js';
 import {
   renderCardioScreen,
@@ -511,7 +511,7 @@ function createSessionExerciseFromAtlas(atlasEx, muscleObj, ctx) {
     trapezio: 30,
     biceps: 14,
     triceps: 20,
-    antebraco: 12,
+    antebracos: 12,
     abdomen: 0,
     lombar: 20,
     gluteos: 50,
@@ -542,6 +542,61 @@ function createSessionExerciseFromAtlas(atlasEx, muscleObj, ctx) {
   return exObj;
 }
 
+const BODY_PART_SECTIONS = [
+  { label: 'SUPERIORES · FRENTE', ids: ['peito', 'ombros', 'biceps', 'antebracos', 'abdomen'] },
+  { label: 'COSTAS & POSTERIOR SUPERIOR', ids: ['costas', 'trapezio', 'triceps', 'lombar'] },
+  { label: 'PERNAS & GLÚTEOS', ids: ['gluteos', 'quadriceps', 'posteriores', 'panturrilha'] },
+];
+
+function renderMiniAtlasHighlight(muscleObj) {
+  const side = muscleObj.side === 'back' ? 'back' : 'front';
+  const paths =
+    muscleObj.side === 'both'
+      ? side === 'front'
+        ? muscleObj.pathsFront || []
+        : muscleObj.pathsBack || []
+      : muscleObj.paths || [];
+  const dots =
+    muscleObj.side === 'both'
+      ? side === 'front'
+        ? muscleObj.dotsFront || []
+        : muscleObj.dotsBack || []
+      : muscleObj.dots || [];
+
+  return `
+    <div class="add-ex-body-preview">
+      <div class="add-ex-atlas-mini">
+        <img src="./assets/atlas-${side}.jpg" alt="Onde pega: ${escapeHtml(muscleObj.name)}" loading="eager" />
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="pickMuscleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.92" />
+              <stop offset="50%" stop-color="#10b981" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="#059669" stop-opacity="0.88" />
+            </linearGradient>
+            <filter id="pickGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#pickGlow)">
+            ${paths.map((d) => `<path d="${d}" fill="url(#pickMuscleGrad)" stroke="#a7f3d0" stroke-width="2" />`).join('')}
+            ${dots.map((pt) => `<circle cx="${pt.x}" cy="${pt.y}" r="5" fill="#d1fae5" stroke="#10b981" stroke-width="2" />`).join('')}
+          </g>
+        </svg>
+      </div>
+      <div class="add-ex-body-info">
+        <span class="add-ex-body-side-tag">📍 ${side === 'front' ? 'Vista Frontal' : 'Vista Posterior'}</span>
+        <strong>${muscleObj.icon} ${escapeHtml(muscleObj.name)}</strong>
+        <span><strong>Onde pega:</strong> ${escapeHtml(muscleObj.anatomy)}</span>
+      </div>
+    </div>
+  `;
+}
+
 function openAddExerciseToSessionModal(container, ctx, targetSession, isContinuation = false) {
   const renderPickerContent = (modalBody) => {
     const activeMuscle =
@@ -550,43 +605,65 @@ function openAddExerciseToSessionModal(container, ctx, targetSession, isContinua
     modalBody.innerHTML = `
       <div class="add-ex-modal">
         <div class="mini-eyebrow">1. ESCOLHA A PARTE DO CORPO</div>
-        <div class="add-ex-muscle-chips">
-          ${ATLAS_MUSCLES.map(
-            (m) => `
-            <button
-              type="button"
-              class="add-ex-muscle-chip ${m.id === activeMuscle.id ? 'active' : ''}"
-              data-pick-add-muscle="${m.id}"
-            >
-              <span>${m.icon}</span> ${escapeHtml(m.name)}
-            </button>
-          `
-          ).join('')}
+        <div class="add-ex-groups-wrap">
+          ${BODY_PART_SECTIONS.map((sec) => {
+            const items = sec.ids
+              .map((id) => ATLAS_MUSCLES.find((m) => m.id === id))
+              .filter(Boolean);
+            return `
+              <div class="add-ex-group-block">
+                <span class="add-ex-group-label">${sec.label}</span>
+                <div class="add-ex-muscle-chips">
+                  ${items
+                    .map(
+                      (m) => `
+                      <button
+                        type="button"
+                        class="add-ex-muscle-chip ${m.id === activeMuscle.id ? 'active' : ''}"
+                        data-pick-add-muscle="${m.id}"
+                      >
+                        <span>${m.icon}</span> ${escapeHtml(m.name)}
+                      </button>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
 
-        <div class="add-ex-anatomy-banner">
-          <strong>${activeMuscle.icon} ${escapeHtml(activeMuscle.name)} — O que atinge:</strong>
-          <span>${escapeHtml(activeMuscle.anatomy)}</span>
-        </div>
+        <!-- Foto Anatômica Real Marcando Exatamente Onde Pega -->
+        ${renderMiniAtlasHighlight(activeMuscle)}
 
-        <div class="mini-eyebrow">2. TOQUE PARA COLOCAR NO TREINO (${activeMuscle.exercises.length})</div>
+        <div class="mini-eyebrow">2. EXERCÍCIOS DE ${escapeHtml(activeMuscle.name.toUpperCase())} (${activeMuscle.exercises.length})</div>
         <div class="add-ex-pick-list">
           ${activeMuscle.exercises
-            .map(
-              (ex, idx) => `
+            .map((ex, idx) => {
+              const motion = detectExerciseMotion(ex.name, activeMuscle.name);
+              const thumbSrc = `./assets/demos/${motion}_b.jpg?v=4`;
+              return `
               <div class="add-ex-pick-card">
-                <div class="add-ex-pick-top">
-                  <h4 class="add-ex-pick-name">${escapeHtml(ex.name)}</h4>
-                  <span class="pill pill-neutral pill-xs">${escapeHtml(ex.reps)}</span>
+                <div class="add-ex-pick-row">
+                  <div class="add-ex-pick-thumb">
+                    <img src="${thumbSrc}" alt="${escapeHtml(ex.name)} — músculo marcado" loading="eager" />
+                    <span class="add-ex-pick-thumb-badge">ONDE PEGA</span>
+                  </div>
+                  <div class="add-ex-pick-meta">
+                    <div class="add-ex-pick-top">
+                      <h4 class="add-ex-pick-name">${escapeHtml(ex.name)}</h4>
+                      <span class="pill pill-neutral pill-xs">${escapeHtml(ex.reps)}</span>
+                    </div>
+                    <div class="add-ex-pick-target">🎯 ${escapeHtml(activeMuscle.name)}: ${escapeHtml(activeMuscle.anatomy)}</div>
+                  </div>
                 </div>
-                <div class="add-ex-pick-target">🎯 Atinge: ${escapeHtml(activeMuscle.name)} (${escapeHtml(activeMuscle.anatomy)})</div>
                 <p class="add-ex-pick-cue">${escapeHtml(ex.cue)}</p>
                 <button type="button" class="btn btn-xs btn-emerald mt-4" data-inject-atlas-ex="${idx}">
                   + Colocar no Treino Agora (com Vídeo & Séries)
                 </button>
               </div>
-            `
-            )
+            `;
+            })
             .join('')}
         </div>
       </div>
