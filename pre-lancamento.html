@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#09090b" />
-  <title>Piff Paff Gym — Acesso Antecipado Grátis (Pré-Lançamento)</title>
-  <meta name="description" content="Treinos prontos para academia e casa, execução certa com atletas reais, Foto do Prato com macros e Gym Match. De R$ 14,90 por R$ 0,00 apenas no pré-lançamento." />
+  <title>Piff Paff Gym — Acesso Antecipado Grátis (De R$ 14,90 por R$ 0,00)</title>
+  <meta name="description" content="Treinos prontos para academia e casa, execução real com músculo marcado em verde, Foto do Prato com macros e Gym Match (Namoro Fitness). De R$ 14,90 por R$ 0,00 apenas no pré-lançamento." />
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,7 +44,7 @@
       margin: 0;
       padding-bottom: 94px;
       background:
-        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(16, 185, 129, 0.13), transparent 65%),
+        radial-gradient(ellipse 90% 40% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 65%),
         var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -86,7 +86,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 9, 11, 0.82);
+      background: rgba(9, 9, 11, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -124,16 +124,16 @@
     .nav-login {
       padding: 8px 15px;
       border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
+      font-weight: 800;
+      color: var(--emerald-bright);
     }
 
     /* Hero */
     .hero {
-      padding: 32px 0 26px;
+      padding: 30px 0 26px;
       text-align: center;
     }
     .eyebrow-pill {
@@ -147,22 +147,22 @@
       color: var(--emerald-bright);
       font-size: 12px;
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .hero h1 {
       margin: 0 auto 14px;
-      font-size: clamp(29px, 7.2vw, 42px);
+      font-size: clamp(28px, 7.2vw, 41px);
       line-height: 1.12;
       font-weight: 900;
       letter-spacing: -0.03em;
-      max-width: 580px;
+      max-width: 590px;
     }
     .hero h1 span {
       color: var(--emerald-bright);
     }
     .hero-sub {
-      margin: 0 auto 20px;
-      max-width: 520px;
+      margin: 0 auto 18px;
+      max-width: 530px;
       color: var(--muted);
       font-size: 15.5px;
       line-height: 1.55;
@@ -172,7 +172,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .hero-chip {
       padding: 7px 12px;
@@ -191,7 +191,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       padding: 16px 22px;
       border-radius: 14px;
       border: none;
@@ -208,21 +208,10 @@
     .cta-btn:active { transform: scale(0.98); }
     .cta-btn:hover { filter: brightness(1.06); }
 
-    .cta-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
+    .cta-wa {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #021409;
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.36);
     }
 
     .cta-micro {
@@ -232,48 +221,95 @@
     }
     .cta-micro strong { color: var(--emerald-bright); }
 
-    /* Hero Mockup Showcase */
-    .hero-showcase {
-      margin: 26px auto 0;
+    /* Hero Muscle-Glow Showcase */
+    .hero-showcase-wrap {
+      margin: 24px auto 0;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.32);
       border-radius: var(--radius-xl);
       padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 32px rgba(16, 185, 129, 0.1);
+    }
+    .showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      text-align: left;
+    }
+    .showcase-head-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--emerald-bright);
+    }
+    .showcase-head-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 10px #10b981;
+      display: inline-block;
+    }
+    .showcase-head-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero-showcase {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      gap: 9px;
     }
     .showcase-card {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
       background: #09090b;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      aspect-ratio: 3 / 4;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      aspect-ratio: 9 / 14;
     }
     .showcase-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 30%;
       display: block;
+    }
+    .showcase-top-tag {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.84);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #6ee7b7;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
     }
     .showcase-cap {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 26px 8px 8px;
-      background: linear-gradient(180deg, transparent, rgba(9, 9, 11, 0.94));
+      padding: 28px 8px 8px;
+      background: linear-gradient(180deg, transparent, rgba(9, 9, 11, 0.95));
       font-size: 11px;
       font-weight: 800;
       text-align: left;
       color: #f4f4f5;
+      line-height: 1.25;
     }
     .showcase-cap span {
       display: block;
       font-size: 9.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--emerald-bright);
     }
 
@@ -315,9 +351,13 @@
       border-radius: var(--radius-xl);
       overflow: hidden;
     }
+    .feature-card.highlight-green {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 14px 36px rgba(16, 185, 129, 0.08);
+    }
     .feature-media {
       position: relative;
-      height: 210px;
+      height: 250px;
       background: #09090b;
       overflow: hidden;
     }
@@ -325,20 +365,24 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 25%;
+      object-position: center 32%;
       display: block;
     }
     .feature-media-tag {
       position: absolute;
       top: 12px;
       left: 12px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(9, 9, 11, 0.84);
-      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(9, 9, 11, 0.88);
+      border: 1px solid rgba(16, 185, 129, 0.55);
       color: var(--emerald-bright);
       font-size: 11px;
       font-weight: 800;
+    }
+    .feature-media-tag.tag-rose {
+      border-color: rgba(244, 63, 94, 0.55);
+      color: #fda4af;
     }
     .feature-body {
       padding: 18px 20px 20px;
@@ -363,7 +407,7 @@
       line-height: 1.55;
     }
 
-    /* Mini Grid ("E ainda tem mais") */
+    /* Mini Grid */
     .extras-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -392,7 +436,7 @@
       display: block;
     }
 
-    /* Steps ("Como funciona") */
+    /* Steps */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -580,11 +624,11 @@
       margin-top: 2px;
     }
 
-    /* Unlocked Access Panel */
+    /* WhatsApp Redirect Confirmation Box */
     .unlocked-box {
       display: none;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1.5px solid var(--emerald);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1.5px solid #22c55e;
       border-radius: var(--radius-lg);
       padding: 20px 16px;
       text-align: center;
@@ -595,8 +639,8 @@
       height: 56px;
       margin: 0 auto 10px;
       border-radius: 999px;
-      background: var(--emerald);
-      color: #03150e;
+      background: #22c55e;
+      color: #021409;
       font-size: 28px;
       font-weight: 900;
       display: flex;
@@ -609,19 +653,19 @@
       font-weight: 900;
     }
     .unlocked-box p {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: 13.5px;
-      color: #d1fae5;
+      color: #dcfce7;
     }
-    .unlocked-code {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(9, 9, 11, 0.72);
-      border: 1px dashed var(--emerald-bright);
-      color: #6ee7b7;
-      font-size: 12px;
-      font-weight: 800;
+    .lead-summary-box {
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 12px;
+      padding: 11px 13px;
+      text-align: left;
+      font-size: 12.5px;
+      color: #e4e4e7;
+      line-height: 1.55;
       margin-bottom: 16px;
     }
     .unlocked-actions {
@@ -629,6 +673,15 @@
       flex-direction: column;
       gap: 10px;
       align-items: center;
+    }
+    .btn-edit-lead {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px;
     }
 
     /* Trust Badges */
@@ -765,42 +818,51 @@
         <span class="brand-mark">PP</span>
         <span>Piff Paff Gym</span>
       </a>
-      <a href="./index.html" class="nav-login">Entrar no App</a>
+      <a href="#cadastro" class="nav-login">Garantir Grátis</a>
     </div>
   </header>
 
   <main id="topo" class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <div class="eyebrow-pill">⚡ Acesso Antecipado · Lote Pré-Lançamento Liberado</div>
-      <h1>Chegou na academia e não sabe o que treinar? <span>O app te mostra tudo pronto.</span></h1>
+      <div class="eyebrow-pill">⚡ Acesso Antecipado · Lote Pré-Lançamento R$ 0,00</div>
+      <h1>Treino pronto com o <span>músculo marcado em verde</span> em cada exercício.</h1>
       <p class="hero-sub">
-        Treinos prontos pra academia e pra casa, execução certa com atletas reais, Atlas anatômico interativo, Foto do Prato com calorias e Gym Match.
+        Veja exatamente qual músculo está trabalhando na execução real, tire foto do prato para ver calorias e proteína, e conheça pessoas no Gym Match.
       </p>
 
       <div class="hero-chips">
+        <span class="hero-chip">🟢 Músculo Marcado em Verde</span>
         <span class="hero-chip">🏋️ Academia ou Casa</span>
         <span class="hero-chip">📸 Foto do Prato (Macros)</span>
-        <span class="hero-chip">💘 Gym Match Fitness</span>
-        <span class="hero-chip">⚡ Iniciante ao Pro</span>
+        <span class="hero-chip">💘 Gym Match (Namoro)</span>
       </div>
 
       <a href="#cadastro" class="cta-btn">Quero meu acesso grátis agora →</a>
       <p class="cta-micro">De <del>R$ 14,90</del> por <strong>R$ 0,00 apenas no pré-lançamento</strong> · Sem cartão</p>
 
-      <!-- Vitrine visual real do app -->
-      <div class="hero-showcase">
-        <div class="showcase-card">
-          <img src="./assets/atlas-front.jpg" alt="Atlas Anatômico Real" />
-          <div class="showcase-cap"><span>ATLAS REAL</span>Toque no músculo</div>
+      <!-- Vitrine REAL mostrando exercícios com os músculos acesos em verde -->
+      <div class="hero-showcase-wrap">
+        <div class="showcase-head">
+          <span class="showcase-head-badge"><i class="showcase-head-dot"></i> MÚSCULO ATIVO ACESO EM VERDE</span>
+          <span class="showcase-head-sub">Padrão visual real do app</span>
         </div>
-        <div class="showcase-card">
-          <img src="./assets/demos/bench_press_a.jpg" alt="Execução em movimento" />
-          <div class="showcase-cap"><span>EXECUÇÃO PRO</span>Atleta em estúdio</div>
-        </div>
-        <div class="showcase-card">
-          <img src="./assets/plate-sample.jpg" alt="Foto do Prato com macros" />
-          <div class="showcase-cap"><span>FOTO DO PRATO</span>Kcal & Proteína</div>
+        <div class="hero-showcase">
+          <div class="showcase-card">
+            <img src="./assets/promo/musculo-costas-verde.jpg" alt="Puxada costas com músculo dorsal marcado em verde" />
+            <span class="showcase-top-tag">🟢 DORSAL</span>
+            <div class="showcase-cap"><span>COSTAS ATIVAS</span>Puxada Frente</div>
+          </div>
+          <div class="showcase-card">
+            <img src="./assets/promo/musculo-biceps-verde.jpg" alt="Rosca Scott com bíceps marcado em verde" />
+            <span class="showcase-top-tag">🟢 BÍCEPS</span>
+            <div class="showcase-cap"><span>BRAÇO ATIVO</span>Rosca Scott</div>
+          </div>
+          <div class="showcase-card">
+            <img src="./assets/promo/musculo-gluteo-verde.jpg" alt="Stiff com glúteo e posterior marcados em verde" />
+            <span class="showcase-top-tag">🟢 GLÚTEO</span>
+            <div class="showcase-cap"><span>GLÚTEO ATIVO</span>Stiff Barra</div>
+          </div>
         </div>
       </div>
     </section>
@@ -809,54 +871,54 @@
     <section class="block">
       <div class="sec-kicker">Dentro do app</div>
       <h2 class="sec-title">Veja tudo que já vem liberado pra você</h2>
-      <p class="sec-desc">Sem enrolação: abra o celular, veja seu treino do dia e execute com técnica profissional.</p>
+      <p class="sec-desc">Sem enrolação: abra o celular, veja o músculo aceso em verde no exercício e treine com técnica profissional.</p>
 
       <div class="feature-stack">
+        <article class="feature-card highlight-green">
+          <div class="feature-media">
+            <img src="./assets/promo/musculo-costas-verde.jpg" alt="Exercício mostrando o músculo marcado em verde" />
+            <span class="feature-media-tag">🟢 Marca o Músculo em Verde</span>
+          </div>
+          <div class="feature-body">
+            <div class="feature-num">01 / EXECUÇÃO REAL + MÚSCULO EM VERDE</div>
+            <h3>Saiba exatamente onde o exercício pega</h3>
+            <p>Nada de bonequinho confuso: o app mostra a execução com atletas reais destacando em verde-esmeralda as fibras musculares trabalhadas, além do Atlas Anatômico onde você toca no músculo do corpo para ver os melhores exercícios.</p>
+          </div>
+        </article>
+
         <article class="feature-card">
           <div class="feature-media">
-            <img src="./assets/demos/squat_a.jpg" alt="Treino pronto do dia" />
+            <img src="./assets/promo/musculo-biceps-verde.jpg" alt="Treino pronto com séries, carga e cronômetro" />
             <span class="feature-media-tag">4 Matrizes Pro · A/B/C/D</span>
           </div>
           <div class="feature-body">
-            <div class="feature-num">01 / TREINO PRONTO</div>
-            <h3>O treino de hoje já tá pronto</h3>
-            <p>Escolha Academia, Casa ou Híbrido e seu nível (Iniciante, Intermediário ou Atleta Pro). O app monta séries, repetições, carga sugerida e descanso automaticamente.</p>
+            <div class="feature-num">02 / TREINO PRONTO + EVOLUÇÃO</div>
+            <h3>Seu treino do dia já pronto pra Academia ou Casa</h3>
+            <p>Escolha Academia, Casa ou Híbrido e seu nível (Iniciante ao Atleta Pro). Anote carga e repetições, marque a série e o cronômetro de descanso dispara sozinho com aviso no celular.</p>
           </div>
         </article>
 
         <article class="feature-card">
           <div class="feature-media">
-            <img src="./assets/atlas-front.jpg" alt="Atlas muscular e execução certa" />
-            <span class="feature-media-tag">27 Demonstrações Reais</span>
+            <img src="./assets/plate-sample.jpg" alt="Scanner de Foto do Prato com calorias e macros" />
+            <span class="feature-media-tag">📸 Foto do Prato · Macros</span>
           </div>
           <div class="feature-body">
-            <div class="feature-num">02 / EXECUÇÃO CERTA</div>
-            <h3>Veja o movimento certo e onde o músculo pega</h3>
-            <p>Cada exercício mostra o movimento real em estúdio com destaque luminoso esmeralda e dica biomecânica. No Atlas, toque em qualquer músculo do corpo pra ver os melhores exercícios.</p>
+            <div class="feature-num">03 / FOTO DO PRATO (CALORIAS & PROTEÍNA)</div>
+            <h3>Tire foto da refeição e veja calorias e proteína</h3>
+            <p>Fotografe seu prato para analisar calorias, proteína, carboidratos, gorduras e Nota Fitness (0 a 10). A proteína já soma automaticamente na sua meta diária do app.</p>
           </div>
         </article>
 
         <article class="feature-card">
           <div class="feature-media">
-            <img src="./assets/plate-sample.jpg" alt="Scanner de Foto do Prato" />
-            <span class="feature-media-tag">Novo · Scanner Nutricional</span>
+            <img src="./assets/match/p1.jpg" alt="Gym Match namoro e conexões fitness" />
+            <span class="feature-media-tag tag-rose">💘 Gym Match · Namoro & Parceiro</span>
           </div>
           <div class="feature-body">
-            <div class="feature-num">03 / FOTO DO PRATO & EVOLUÇÃO</div>
-            <h3>Anote cargas e tire foto do seu prato</h3>
-            <p>Marque a série e o descanso dispara sozinho com aviso no celular. Na Nutrição, tire foto do prato para estimar calorias, proteína, carboidratos e somar na sua meta diária.</p>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-media">
-            <img src="./assets/match/p1.jpg" alt="Gym Match e Corrida" />
-            <span class="feature-media-tag">Novo · Gym Match & Corrida GPS</span>
-          </div>
-          <div class="feature-body">
-            <div class="feature-num">04 / CORRIDA & GYM MATCH</div>
-            <h3>Rastreie cardio e encontre sua dupla na academia</h3>
-            <p>Conte com módulo dedicado de Corrida & Caminhada (GPS, pace e calorias) e o Gym Match para conhecer pessoas focadas em treino — seja para namoro fitness ou parceiro de treino.</p>
+            <div class="feature-num">04 / GYM MATCH (NAMORO FITNESS) & CORRIDA</div>
+            <h3>Encontre sua dupla ou namoro dentro da rotina fitness</h3>
+            <p>Ative o <strong>Gym Match</strong> para conhecer pessoas que treinam no mesmo ritmo (seja para namoro fitness ou parceiro de treino), dê match e converse no chat — além do módulo completo de Corrida & Caminhada com GPS.</p>
           </div>
         </article>
       </div>
@@ -875,7 +937,7 @@
         <div class="extra-tile">
           <span class="extra-ico">⚡</span>
           <strong>Monte seu Treino</strong>
-          <span>Crie treinos personalizados escolhendo por parte do corpo.</span>
+          <span>Adicione exercícios por parte do corpo com preview ao vivo.</span>
         </div>
         <div class="extra-tile">
           <span class="extra-ico">💧</span>
@@ -893,22 +955,22 @@
     <!-- COMO FUNCIONA -->
     <section class="block">
       <div class="sec-kicker">É rápido</div>
-      <h2 class="sec-title">Como receber o app grátis agora</h2>
+      <h2 class="sec-title">Como receber seu acesso grátis agora</h2>
       <div class="steps-grid">
         <div class="step-card">
           <div class="step-num">01</div>
           <strong>Faça seu cadastro</strong>
-          <p>Preencha seu nome e contato abaixo em 15 segundos. Não pedimos cartão e não cobramos nada.</p>
+          <p>Preencha seu nome, contato e objetivo abaixo em 15 segundos. Não pedimos cartão e não cobramos nada.</p>
         </div>
         <div class="step-card">
           <div class="step-num">02</div>
-          <strong>Liberação na hora</strong>
-          <p>Assim que enviar, seu acesso antecipado de R$ 0,00 é liberado imediatamente na tela.</p>
+          <strong>Envie no WhatsApp</strong>
+          <p>Ao finalizar, seu WhatsApp abre automaticamente com seus dados prontos para nossa equipe liberar seu acesso.</p>
         </div>
         <div class="step-card">
           <div class="step-num">03</div>
-          <strong>Coloque no celular</strong>
-          <p>No iPhone ou Android, o app fica com ícone na tela inicial em tela cheia. Não precisa de loja.</p>
+          <strong>Receba o app na hora</strong>
+          <p>Enviamos seu link oficial de acesso antecipado (R$ 0,00) para instalar no iPhone ou Android em tela cheia.</p>
         </div>
       </div>
     </section>
@@ -917,7 +979,7 @@
     <section id="cadastro" class="block">
       <div class="sec-kicker">Acesso antecipado · Pré-lançamento</div>
       <h2 class="sec-title">Garanta grátis antes do lançamento oficial</h2>
-      <p class="sec-desc">Quem entrar agora no pré-lançamento testa o app completo sem pagar nada.</p>
+      <p class="sec-desc">Quem se cadastrar agora no pré-lançamento recebe o acesso completo sem pagar nada.</p>
 
       <div class="offer-card">
         <span class="offer-badge">🎁 ACESSO ANTECIPADO · ZERO COBRANÇA</span>
@@ -926,12 +988,12 @@
           <span class="price-discount">-100% GRÁTIS</span>
         </div>
         <div class="price-free">R$ 0,00 <span>/ apenas no pré-lançamento</span></div>
-        <p class="price-note">Sem cartão de crédito · Sem cobrança automática · Acesso completo liberado</p>
+        <p class="price-note">Sem cartão de crédito · Sem cobrança automática · Liberação via WhatsApp</p>
 
         <ul class="check-list">
+          <li>Execução Real com Músculo Marcado em Verde</li>
+          <li>Atlas Anatômico Interativo Completo</li>
           <li>4 Matrizes Pro (Academia, Casa e Híbrido)</li>
-          <li>Atlas Anatômico Interativo Real</li>
-          <li>27 Demonstrações de Execução Pro</li>
           <li>Foto do Prato com Calorias & Macros</li>
           <li>Gym Match (Namoro & Parceiro Fitness)</li>
           <li>Corrida & Caminhada com GPS e Pace</li>
@@ -941,11 +1003,11 @@
 
         <!-- Formulário -->
         <form id="prelaunch-form" class="reg-form">
-          <h3 class="reg-form-title">Faça seu cadastro e receba o app agora</h3>
-          <p class="reg-form-sub">Preencha seus dados para liberar o acesso gratuito na hora:</p>
+          <h3 class="reg-form-title">Faça seu cadastro para receber o acesso</h3>
+          <p class="reg-form-sub">Ao finalizar, você será levado direto ao nosso WhatsApp com seus dados para receber o app grátis:</p>
 
           <div class="field">
-            <label for="lead-name">Seu nome</label>
+            <label for="lead-name">Seu nome completo</label>
             <input type="text" id="lead-name" name="name" required placeholder="Ex: Gabriel Silva" autocomplete="name" />
           </div>
 
@@ -955,49 +1017,60 @@
           </div>
 
           <div class="field">
-            <label for="lead-phone">WhatsApp (com DDD)</label>
-            <input type="tel" id="lead-phone" name="phone" required placeholder="Ex: (11) 99999-9999" autocomplete="tel" />
+            <label for="lead-phone">Seu WhatsApp (com DDD)</label>
+            <input type="tel" id="lead-phone" name="phone" required placeholder="Ex: (47) 99999-9999" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="lead-location">Onde você pretende treinar?</label>
+            <select id="lead-location" name="location">
+              <option value="Academia">🏋️ Academia</option>
+              <option value="Em Casa">🏠 Em Casa</option>
+              <option value="Academia e Casa (Híbrido)">✈️ Academia e Casa (Híbrido)</option>
+            </select>
           </div>
 
           <div class="field">
             <label for="lead-goal">Seu objetivo principal</label>
             <select id="lead-goal" name="goal">
-              <option value="hipertrofia">Ganhar massa muscular (Hipertrofia)</option>
-              <option value="emagrecer">Definir / Perder gordura</option>
-              <option value="casa">Treinar em casa sem aparelhos</option>
-              <option value="pro">Treino avançado (Atleta Pro / FST-7)</option>
+              <option value="Ganhar massa muscular (Hipertrofia)">💪 Ganhar massa muscular (Hipertrofia)</option>
+              <option value="Definir / Perder gordura">🔥 Definir / Perder gordura</option>
+              <option value="Treinar em casa sem aparelhos">🏠 Treinar em casa sem aparelhos</option>
+              <option value="Treino avançado (Atleta Pro / FST-7)">⚡ Treino avançado (Atleta Pro / FST-7)</option>
             </select>
           </div>
 
-          <button type="submit" class="cta-btn" style="max-width:none;">
-            🚀 Cadastrar Grátis e Receber o App →
+          <button type="submit" class="cta-btn cta-wa" style="max-width:none;">
+            💬 Finalizar Cadastro e Pedir Acesso no WhatsApp →
           </button>
 
           <div class="no-card-strip">
-            <span>🔒 100% Gratuito</span>
+            <span>🔒 100% Gratuito (R$ 0,00)</span>
             <span>💳 Sem cartão</span>
-            <span>⚡ Acesso na hora</span>
+            <span>💬 Envio pelo WhatsApp</span>
           </div>
         </form>
 
-        <!-- Painel de Sucesso após Cadastro -->
+        <!-- Painel de Confirmação + Botão WhatsApp caso o usuário volte para a página -->
         <div id="unlocked-box" class="unlocked-box">
           <div class="unlocked-icon">✓</div>
-          <h3 id="unlocked-title">Acesso Antecipado Liberado!</h3>
-          <p id="unlocked-desc">Seu cadastro foi confirmado com sucesso no pré-lançamento grátis (De R$ 14,90 por R$ 0,00).</p>
-          <div class="unlocked-code">🎟️ PASSE ATIVO: PRE-LANCAMENTO-0</div>
+          <h3 id="unlocked-title">Cadastro Pronto!</h3>
+          <p id="unlocked-desc">Se o WhatsApp não abriu automaticamente, toque no botão verde abaixo para enviar seus dados e receber seu acesso gratuito (R$ 0,00).</p>
+          <div id="lead-summary-box" class="lead-summary-box"></div>
           <div class="unlocked-actions">
-            <a href="./index.html" class="cta-btn" style="max-width:none;">⚡ Abrir o Piff Paff Gym Agora →</a>
-            <a href="./instalar.html" class="cta-secondary">🍎 Instalar na Tela Inicial (iPhone / Android)</a>
+            <a id="btn-wa-direct" href="#" class="cta-btn cta-wa" style="max-width:none;">
+              💬 Abrir WhatsApp e Receber Meu Acesso →
+            </a>
+            <button type="button" id="btn-edit-lead" class="btn-edit-lead">✏️ Corrigir meus dados</button>
           </div>
         </div>
       </div>
 
       <div class="trust-grid">
         <div class="trust-pill"><span>🎁</span>R$ 0,00 no pré-lançamento</div>
-        <div class="trust-pill"><span>⚡</span>Liberação imediata</div>
-        <div class="trust-pill"><span>📱</span>iPhone e Android</div>
-        <div class="trust-pill"><span>🔒</span>Sem pedir cartão</div>
+        <div class="trust-pill"><span>🟢</span>Músculo em verde</div>
+        <div class="trust-pill"><span>💘</span>Inclui Gym Match</div>
+        <div class="trust-pill"><span>💬</span>Acesso via WhatsApp</div>
       </div>
     </section>
 
@@ -1013,23 +1086,18 @@
         </details>
 
         <details class="faq-item">
-          <summary>Preciso baixar na App Store ou Play Store?</summary>
-          <p>Não! Assim que fizer o cadastro, você recebe o botão para abrir o app na hora e instalar direto na tela inicial do celular com ícone em tela cheia.</p>
+          <summary>Como recebo o aplicativo depois do cadastro?</summary>
+          <p>Assim que você finaliza o cadastro acima, é direcionado ao nosso WhatsApp oficial já com suas informações preenchidas. Por lá enviamos o link do app e o passo a passo de acesso.</p>
         </details>
 
         <details class="faq-item">
           <summary>Funciona no iPhone e no Android?</summary>
-          <p>Sim! Funciona perfeitamente no iPhone (inclusive com instalador 1-toque para tela cheia) e no Android pelo Chrome.</p>
+          <p>Sim! Funciona perfeitamente no iPhone (com instalação direta na tela inicial em tela cheia) e no Android pelo Chrome, sem precisar de loja.</p>
         </details>
 
         <details class="faq-item">
-          <summary>Sou iniciante. O app serve pra mim?</summary>
-          <p>Serve sim! Você escolhe o modo Iniciante em 1 toque e o app ajusta o volume de séries, mostra a execução real de cada exercício e indica onde o músculo trabalha.</p>
-        </details>
-
-        <details class="faq-item">
-          <summary>Funciona mesmo se a internet da academia cair?</summary>
-          <p>Sim! Depois de abrir a primeira vez, os treinos, o Atlas e as demonstrações ficam salvos no celular para funcionar mesmo sem sinal.</p>
+          <summary>Sou iniciante. O app mostra o músculo que estou trabalhando?</summary>
+          <p>Sim! Cada exercício mostra a execução real destacando em verde exatamente o músculo que trabalha, além do Atlas Anatômico interativo e treinos prontos para iniciantes.</p>
         </details>
       </div>
     </section>
@@ -1054,34 +1122,69 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'piff_paff_prelaunch_leads_v1';
+      const WHATSAPP_NUMBER = '5547999158919';
+      const STORAGE_KEY = 'piff_paff_prelaunch_leads_v2';
+
       const form = document.getElementById('prelaunch-form');
       const unlocked = document.getElementById('unlocked-box');
       const unlockedTitle = document.getElementById('unlocked-title');
-      const unlockedDesc = document.getElementById('unlocked-desc');
+      const summaryBox = document.getElementById('lead-summary-box');
+      const waDirectBtn = document.getElementById('btn-wa-direct');
+      const editBtn = document.getElementById('btn-edit-lead');
       const stickyBtn = document.getElementById('sticky-cta-btn');
 
-      function showUnlocked(lead) {
+      function buildWhatsAppUrl(lead) {
+        const msg = [
+          'Olá! Vim da página de *Pré-Lançamento Grátis do Piff Paff Gym* (De R$ 14,90 por R$ 0,00) e gostaria de receber meu acesso ao aplicativo! 🚀',
+          '',
+          '*Meus dados de cadastro:*',
+          `• Nome: ${lead.name}`,
+          `• E-mail: ${lead.email}`,
+          `• WhatsApp: ${lead.phone}`,
+          `• Onde treina: ${lead.location}`,
+          `• Objetivo: ${lead.goal}`,
+          '',
+          'Aguardo o link e liberação do acesso ao app. Obrigado! 💪',
+        ].join('\n');
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function showConfirmation(lead, waUrl) {
         const firstName = String(lead.name || 'Atleta').trim().split(' ')[0];
         if (form) form.style.display = 'none';
-        if (unlockedTitle) unlockedTitle.textContent = `Acesso Liberado, ${firstName}!`;
-        if (unlockedDesc) {
-          unlockedDesc.textContent = `Seu cadastro (${lead.email}) está garantido no pré-lançamento grátis — De R$ 14,90 por R$ 0,00, sem cobrança.`;
+        if (unlockedTitle) unlockedTitle.textContent = `Tudo pronto, ${firstName}!`;
+        if (summaryBox) {
+          summaryBox.innerHTML =
+            `<strong>Resumo enviado ao WhatsApp:</strong><br>` +
+            `• <strong>Nome:</strong> ${escapeHtml(lead.name)}<br>` +
+            `• <strong>E-mail:</strong> ${escapeHtml(lead.email)}<br>` +
+            `• <strong>WhatsApp:</strong> ${escapeHtml(lead.phone)}<br>` +
+            `• <strong>Local:</strong> ${escapeHtml(lead.location)}<br>` +
+            `• <strong>Objetivo:</strong> ${escapeHtml(lead.goal)}`;
         }
+        if (waDirectBtn) waDirectBtn.setAttribute('href', waUrl);
         if (unlocked) unlocked.classList.add('show');
         if (stickyBtn) {
-          stickyBtn.textContent = 'Abrir App Agora →';
-          stickyBtn.setAttribute('href', './index.html');
+          stickyBtn.textContent = 'Abrir WhatsApp →';
+          stickyBtn.setAttribute('href', waUrl);
         }
       }
 
-      // Se já cadastrou nesse dispositivo, mostra o acesso liberado imediatamente
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (Array.isArray(saved) && saved.length > 0) {
-          showUnlocked(saved[saved.length - 1]);
+      editBtn?.addEventListener('click', function () {
+        if (unlocked) unlocked.classList.remove('show');
+        if (form) form.style.display = 'flex';
+        if (stickyBtn) {
+          stickyBtn.textContent = 'Garantir Grátis →';
+          stickyBtn.setAttribute('href', '#cadastro');
         }
-      } catch {}
+      });
 
       form?.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1090,11 +1193,12 @@
           name: String(fd.get('name') || '').trim(),
           email: String(fd.get('email') || '').trim().toLowerCase(),
           phone: String(fd.get('phone') || '').trim(),
-          goal: String(fd.get('goal') || 'hipertrofia'),
+          location: String(fd.get('location') || 'Academia').trim(),
+          goal: String(fd.get('goal') || 'Hipertrofia').trim(),
           createdAt: new Date().toISOString(),
           plan: 'PRE-LANCAMENTO-GRATIS-0',
         };
-        if (!lead.name || !lead.email) return;
+        if (!lead.name || !lead.email || !lead.phone) return;
 
         try {
           const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -1103,8 +1207,11 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         } catch {}
 
-        showUnlocked(lead);
-        unlocked?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const waUrl = buildWhatsAppUrl(lead);
+        showConfirmation(lead, waUrl);
+
+        // Redireciona direto para o WhatsApp (funciona no Safari, Chrome e navegador do Instagram sem bloqueio de pop-up)
+        window.location.href = waUrl;
       });
     })();
   </script>
