@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Baixar Vídeos & Posts — Piff Paff Gym</title>
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181e;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 48px;
+      background: radial-gradient(ellipse 90% 35% at 50% 0%, rgba(16, 185, 129, 0.14), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      color: var(--emerald-bright);
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Dica iPhone */
+    .tip-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #d1fae5;
+      margin-bottom: 16px;
+    }
+    .tip-box strong { color: #6ee7b7; }
+
+    /* ZIP 1-Click Cards */
+    .zip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+    .zip-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.12));
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .zip-btn.zip-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+    .zip-btn small {
+      display: block;
+      font-weight: 500;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .zip-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #03150e;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .zip-secondary .zip-pill {
+      background: var(--surface-2);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    /* List */
+    .media-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .thumb {
+      width: 74px;
+      height: 102px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #09090b;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .media-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .media-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-bright);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .media-tag.tag-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+    .media-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .btn {
+      flex: 1;
+      min-width: 118px;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn-save {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+    }
+    .btn-dl {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181d;
+      border: 1.5px solid var(--emerald);
+      color: #ecfdf5;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms ease;
+      z-index: 99;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="badge">📲 CENTRAL DE DOWNLOADS · IPHONE & ANDROID</div>
+      <h1>Baixar Vídeos & Posts</h1>
+      <p class="sub">Toque em <strong>Salvar na Galeria</strong> em cada vídeo ou baixe tudo de uma vez em 1 arquivo ZIP.</p>
+    </div>
+
+    <div class="tip-box">
+      <strong>🍎 Dica para iPhone:</strong> Ao tocar em <strong>📲 Salvar na Galeria</strong>, abre a janela nativa do iPhone — basta tocar em <strong>"Salvar Vídeo"</strong> (ou <strong>"Salvar Imagem"</strong>) e vai direto para suas Fotos!
+    </div>
+
+    <!-- Downloads em 1 Clique (ZIP) -->
+    <div class="zip-stack">
+      <a class="zip-btn" href="./assets/instagram/piff-paff-10-videos-reais.zip" download="piff-paff-10-videos-reais.zip">
+        <div>
+          📦 Baixar TODOS os 10 Vídeos Explicativos (.ZIP)
+          <small>6,15 MB · Todos os 10 vídeos MP4 juntos (abre na pasta Arquivos)</small>
+        </div>
+        <span class="zip-pill">⬇️ ZIP</span>
+      </a>
+      <a class="zip-btn zip-secondary" href="./assets/instagram/piff-paff-pack20-completo.zip" download="piff-paff-pack20-completo.zip">
+        <div>
+          📦 Baixar Pack 20 Instagram Completo (.ZIP)
+          <small>4,09 MB · 15 Fotos Feed + 5 Vídeos Reels</small>
+        </div>
+        <span class="zip-pill">⬇️ ZIP</span>
+      </a>
+      <a class="zip-btn zip-secondary" href="./assets/instagram/piff-paff-grade-3x3-real.zip" download="piff-paff-grade-3x3-real.zip">
+        <div>
+          📦 Baixar Grade 3×3 + 2 Destaques (.ZIP)
+          <small>2,34 MB · 9 Capas 9:16 + 2 Destaques</small>
+        </div>
+        <span class="zip-pill">⬇️ ZIP</span>
+      </a>
+    </div>
+
+    <!-- Abas -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="videos10">🎬 10 Vídeos</button>
+      <button class="tab-btn" data-tab="reelsExtras">🔥 +8 Vídeos</button>
+      <button class="tab-btn" data-tab="grade9">📸 Grade 3×3</button>
+      <button class="tab-btn" data-tab="pack15">🖼️ 15 Fotos</button>
+    </div>
+
+    <div id="media-list" class="media-list"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CATALOG = {
+      videos10: [
+        { title: '01 · Como o Músculo Funciona?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-01-como-o-musculo-funciona.mp4', thumb: './assets/instagram/grid-real/01-como-o-musculo-funciona.jpg', mime: 'video/mp4' },
+        { title: '02 · Treino de Bíceps em 1 Min (5 ex.)', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-02-treino-biceps-1min.mp4', thumb: './assets/instagram/grid-real/02-treino-biceps-1min.jpg', mime: 'video/mp4' },
+        { title: '03 · Treino de Costas em 1 Min (5 ex.)', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-03-treino-costas-1min.mp4', thumb: './assets/instagram/grid-real/03-treino-costas-1min.jpg', mime: 'video/mp4' },
+        { title: '04 · Agachar Até Embaixo ou Metade?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-04-agachar-embaixo-ou-metade.mp4', thumb: './assets/instagram/grid-real/04-agachar-embaixo-ou-metade.jpg', mime: 'video/mp4' },
+        { title: '05 · 30 Dias de Anjo na Parede', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-05-30-dias-anjo-na-parede.mp4', thumb: './assets/instagram/grid-real/05-30-dias-anjo-na-parede.jpg', mime: 'video/mp4' },
+        { title: '06 · Treino de Glúteo em 1 Min (4 ex.)', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-06-treino-gluteo-1min.mp4', thumb: './assets/instagram/grid-real/06-treino-gluteo-1min.jpg', mime: 'video/mp4' },
+        { title: '07 · Rosca Scott ou Inclinada?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-07-rosca-scott-ou-inclinada.mp4', thumb: './assets/instagram/grid-real/07-rosca-scott-ou-inclinada.jpg', mime: 'video/mp4' },
+        { title: '08 · Flexora Sentada ou Deitada?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-08-flexora-sentada-ou-deitada.mp4', thumb: './assets/instagram/grid-real/08-flexora-sentada-ou-deitada.jpg', mime: 'video/mp4' },
+        { title: '09 · Esteira Reta ou Inclinada?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-09-esteira-reta-ou-inclinada.mp4', thumb: './assets/instagram/grid-real/09-esteira-reta-ou-inclinada.jpg', mime: 'video/mp4' },
+        { title: '10 · Supino Barra ou Halter?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-10-supino-barra-ou-halter.mp4', thumb: './assets/instagram/viral-real/04-supino-barra-ou-halter.jpg', mime: 'video/mp4' },
+      ],
+      reelsExtras: [
+        { title: 'Promo 1 · Atlas Real 9×16', type: 'MP4 · PROMO', file: './assets/piff-paff-promo-1-atlas-9x16.mp4', thumb: './assets/atlas-front.jpg', mime: 'video/mp4' },
+        { title: 'Promo 2 · Treino Pro 9×16', type: 'MP4 · PROMO', file: './assets/piff-paff-promo-2-treino-pro-9x16.mp4', thumb: './assets/promo/musculo-costas-verde.jpg', mime: 'video/mp4' },
+        { title: 'Promo 3 · Ecossistema Completo 9×16', type: 'MP4 · PROMO', file: './assets/piff-paff-promo-3-completo-9x16.mp4', thumb: './assets/promo/musculo-biceps-verde.jpg', mime: 'video/mp4' },
+        { title: 'Pack20 · Reel 16 · Creatina Verdades', type: 'MP4 · REEL', file: './assets/instagram/pack20/reel-16-creatina-verdades.mp4', thumb: './assets/instagram/pack20/post-01-creatina-como-tomar.jpg', mime: 'video/mp4' },
+        { title: 'Pack20 · Reel 17 · Superiores Execução', type: 'MP4 · REEL', file: './assets/instagram/pack20/reel-17-superiores-execucao.mp4', thumb: './assets/instagram/pack20/post-04-musculo-peito.jpg', mime: 'video/mp4' },
+        { title: 'Pack20 · Reel 18 · Inferiores Execução', type: 'MP4 · REEL', file: './assets/instagram/pack20/reel-18-inferiores-execucao.mp4', thumb: './assets/instagram/pack20/post-09-musculo-quadriceps.jpg', mime: 'video/mp4' },
+        { title: 'Pack20 · Reel 19 · Dor Muscular', type: 'MP4 · REEL', file: './assets/instagram/pack20/reel-19-curiosidade-dor-muscular.mp4', thumb: './assets/instagram/pack20/post-14-curiosidade-suar-emagrece.jpg', mime: 'video/mp4' },
+        { title: 'Pack20 · Reel 20 · 3 Erros no Treino', type: 'MP4 · REEL', file: './assets/instagram/pack20/reel-20-dica-3-erros-treino.mp4', thumb: './assets/instagram/pack20/post-12-dica-progressao-carga.jpg', mime: 'video/mp4' },
+      ],
+      grade9: [
+        { title: 'Capa 01 · Como o Músculo Funciona?', type: 'JPG · 9:16', file: './assets/instagram/grid-real/01-como-o-musculo-funciona.jpg', thumb: './assets/instagram/grid-real/01-como-o-musculo-funciona.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 02 · Treino de Bíceps em 1 Min', type: 'JPG · 9:16', file: './assets/instagram/grid-real/02-treino-biceps-1min.jpg', thumb: './assets/instagram/grid-real/02-treino-biceps-1min.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 03 · Treino de Costas em 1 Min', type: 'JPG · 9:16', file: './assets/instagram/grid-real/03-treino-costas-1min.jpg', thumb: './assets/instagram/grid-real/03-treino-costas-1min.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 04 · Agachar Até Embaixo ou Metade?', type: 'JPG · 9:16', file: './assets/instagram/grid-real/04-agachar-embaixo-ou-metade.jpg', thumb: './assets/instagram/grid-real/04-agachar-embaixo-ou-metade.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 05 · 30 Dias de Anjo na Parede', type: 'JPG · 9:16', file: './assets/instagram/grid-real/05-30-dias-anjo-na-parede.jpg', thumb: './assets/instagram/grid-real/05-30-dias-anjo-na-parede.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 06 · Treino de Glúteo em 1 Min', type: 'JPG · 9:16', file: './assets/instagram/grid-real/06-treino-gluteo-1min.jpg', thumb: './assets/instagram/grid-real/06-treino-gluteo-1min.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 07 · Rosca Scott ou Inclinada?', type: 'JPG · 9:16', file: './assets/instagram/grid-real/07-rosca-scott-ou-inclinada.jpg', thumb: './assets/instagram/grid-real/07-rosca-scott-ou-inclinada.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 08 · Flexora Sentada ou Deitada?', type: 'JPG · 9:16', file: './assets/instagram/grid-real/08-flexora-sentada-ou-deitada.jpg', thumb: './assets/instagram/grid-real/08-flexora-sentada-ou-deitada.jpg', mime: 'image/jpeg' },
+        { title: 'Capa 09 · Esteira Reta ou Inclinada?', type: 'JPG · 9:16', file: './assets/instagram/grid-real/09-esteira-reta-ou-inclinada.jpg', thumb: './assets/instagram/grid-real/09-esteira-reta-ou-inclinada.jpg', mime: 'image/jpeg' },
+        { title: 'Destaque 01 · APP (PP)', type: 'JPG · 1:1', file: './assets/instagram/grid-real/destaque-01-app.jpg', thumb: './assets/instagram/grid-real/destaque-01-app.jpg', mime: 'image/jpeg' },
+        { title: 'Destaque 02 · Grátis R$ 0 (0%)', type: 'JPG · 1:1', file: './assets/instagram/grid-real/destaque-02-gratis.jpg', thumb: './assets/instagram/grid-real/destaque-02-gratis.jpg', mime: 'image/jpeg' },
+      ],
+      pack15: [
+        { title: 'Post 01 · Creatina — Como Tomar', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-01-creatina-como-tomar.jpg', thumb: './assets/instagram/pack20/post-01-creatina-como-tomar.jpg', mime: 'image/jpeg' },
+        { title: 'Post 02 · Creatina — Mitos', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-02-creatina-mitos.jpg', thumb: './assets/instagram/pack20/post-02-creatina-mitos.jpg', mime: 'image/jpeg' },
+        { title: 'Post 03 · Creatina — Água & Efeito', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-03-creatina-agua-efeito.jpg', thumb: './assets/instagram/pack20/post-03-creatina-agua-efeito.jpg', mime: 'image/jpeg' },
+        { title: 'Post 04 · Músculo — Peito', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-04-musculo-peito.jpg', thumb: './assets/instagram/pack20/post-04-musculo-peito.jpg', mime: 'image/jpeg' },
+        { title: 'Post 05 · Músculo — Costas', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-05-musculo-costas.jpg', thumb: './assets/instagram/pack20/post-05-musculo-costas.jpg', mime: 'image/jpeg' },
+        { title: 'Post 06 · Músculo — Ombros', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-06-musculo-ombros.jpg', thumb: './assets/instagram/pack20/post-06-musculo-ombros.jpg', mime: 'image/jpeg' },
+        { title: 'Post 07 · Músculo — Bíceps', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-07-musculo-biceps.jpg', thumb: './assets/instagram/pack20/post-07-musculo-biceps.jpg', mime: 'image/jpeg' },
+        { title: 'Post 08 · Músculo — Tríceps', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-08-musculo-triceps.jpg', thumb: './assets/instagram/pack20/post-08-musculo-triceps.jpg', mime: 'image/jpeg' },
+        { title: 'Post 09 · Músculo — Quadríceps', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-09-musculo-quadriceps.jpg', thumb: './assets/instagram/pack20/post-09-musculo-quadriceps.jpg', mime: 'image/jpeg' },
+        { title: 'Post 10 · Músculo — Glúteos & Posteriores', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-10-musculo-gluteos-posteriores.jpg', thumb: './assets/instagram/pack20/post-10-musculo-gluteos-posteriores.jpg', mime: 'image/jpeg' },
+        { title: 'Post 11 · Músculo — Abdômen & Core', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-11-musculo-abdomen-core.jpg', thumb: './assets/instagram/pack20/post-11-musculo-abdomen-core.jpg', mime: 'image/jpeg' },
+        { title: 'Post 12 · Dica — Progressão de Carga', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-12-dica-progressao-carga.jpg', thumb: './assets/instagram/pack20/post-12-dica-progressao-carga.jpg', mime: 'image/jpeg' },
+        { title: 'Post 13 · Dica — Descanso entre Séries', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-13-dica-descanso-series.jpg', thumb: './assets/instagram/pack20/post-13-dica-descanso-series.jpg', mime: 'image/jpeg' },
+        { title: 'Post 14 · Curiosidade — Suar Emagrece?', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-14-curiosidade-suar-emagrece.jpg', thumb: './assets/instagram/pack20/post-14-curiosidade-suar-emagrece.jpg', mime: 'image/jpeg' },
+        { title: 'Post 15 · Curiosidade — Cardio Antes ou Depois?', type: 'JPG · 4:5', file: './assets/instagram/pack20/post-15-curiosidade-cardio-antes-depois.jpg', thumb: './assets/instagram/pack20/post-15-curiosidade-cardio-antes-depois.jpg', mime: 'image/jpeg' },
+      ],
+    };
+
+    let currentTab = 'videos10';
+    const listEl = document.getElementById('media-list');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function fileNameFromPath(p) {
+      return p.split('/').pop() || 'arquivo.mp4';
+    }
+
+    async function downloadBlob(item, mode, btn) {
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Preparando...';
+      try {
+        const res = await fetch(item.file);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const fname = fileNameFromPath(item.file);
+
+        // No iPhone / Android: Web Share API com File abre direto "Salvar Vídeo" / "Salvar Imagem" na Galeria!
+        if (mode === 'share' && navigator.canShare) {
+          const fileObj = new File([blob], fname, { type: item.mime || blob.type });
+          if (navigator.canShare({ files: [fileObj] })) {
+            await navigator.share({ files: [fileObj], title: item.title });
+            showToast('✓ Pronto! Toque em "Salvar Vídeo" ou "Salvar Imagem" para guardar na Galeria.');
+            return;
+          }
+        }
+
+        // Fallback direto: força download do arquivo via Blob URL (não abre player de tela cheia!)
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 8000);
+        showToast('⬇️ Download iniciado: ' + fname);
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('Erro ao baixar. Tente o botão ZIP no topo!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    function render() {
+      const items = CATALOG[currentTab] || [];
+      listEl.innerHTML = items.map((it, idx) => `
+        <article class="media-card">
+          <img class="thumb" src="${it.thumb}" alt="${it.title}" loading="lazy" />
+          <div class="media-info">
+            <span class="media-tag ${it.mime === 'video/mp4' ? '' : 'tag-gold'}">${it.type}</span>
+            <h3 class="media-title">${it.title}</h3>
+            <div class="actions">
+              <button type="button" class="btn btn-save" data-share="${idx}">📲 Salvar na Galeria</button>
+              <button type="button" class="btn btn-dl" data-dl="${idx}">⬇️ Baixar</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      listEl.querySelectorAll('[data-share]').forEach((b) => {
+        b.addEventListener('click', () => downloadBlob(items[Number(b.dataset.share)], 'share', b));
+      });
+      listEl.querySelectorAll('[data-dl]').forEach((b) => {
+        b.addEventListener('click', () => downloadBlob(items[Number(b.dataset.dl)], 'download', b));
+      });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x === btn));
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
