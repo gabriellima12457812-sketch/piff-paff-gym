@@ -28,6 +28,7 @@ import {
   getGymMatchSummary,
   resetGymMatchView,
 } from './gym-match.js';
+import { trackFeature } from '../telemetry.js';
 
 let activeSession = null;
 let sessionKey = '';
@@ -994,6 +995,7 @@ function renderWorkoutHomeScreen(container, ctx, session) {
 
   const openCardio = () => {
     workoutScreen = 'cardio';
+    trackFeature(ctx.user, 'cardio', 'Corrida & Caminhada');
     renderWorkoutsTab(container, ctx);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -1007,6 +1009,7 @@ function renderWorkoutHomeScreen(container, ctx, session) {
 
   container.querySelector('#btn-goto-match')?.addEventListener('click', () => {
     workoutScreen = 'match';
+    trackFeature(ctx.user, 'gym_match', 'Gym Match');
     renderWorkoutsTab(container, ctx);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });

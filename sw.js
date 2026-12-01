@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piff-paff-gym-v2.27.3';
+const CACHE_NAME = 'piff-paff-gym-v2.28.0';
 
 const CORE_PRECACHE = [
   './',
@@ -84,6 +84,7 @@ const PRECACHE_ASSETS = [
   './js/storage.js',
   './js/auth.js',
   './js/app.js',
+  './js/telemetry.js',
   './js/data/workouts.js',
   './js/data/tips.js',
   './js/data/demo-users.js',

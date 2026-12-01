@@ -6,6 +6,7 @@
 import { APP_CONFIG } from '../config.js';
 import { TIPS_LIBRARY } from '../data/tips.js';
 import { renderPlateScannerView } from './plate-scanner.js';
+import { trackFeature } from '../telemetry.js';
 
 let nutView = 'daily'; // 'daily' | 'plate' | 'tips'
 let tipLocationFilter = 'all';
@@ -213,6 +214,7 @@ function bindNutritionEvents(container, ctx, waterTargetMl, proteinTargetG) {
   container.querySelectorAll('[data-nview]').forEach((btn) => {
     btn.addEventListener('click', () => {
       nutView = btn.dataset.nview;
+      if (nutView === 'plate') trackFeature(ctx.user, 'plate_scanner', 'Foto do Prato');
       renderNutritionTab(container, ctx);
     });
   });

@@ -31,11 +31,13 @@ import {
   resetProfileScreen,
   setProfileScreen,
 } from './modules/profile.js';
+import { trackFeature, sendHeartbeat } from './telemetry.js';
 
 let activeTab = 'workouts';
 let activeUser = null;
 let activeData = null;
 let deferredInstallPrompt = null;
+let heartbeatIntervalId = null;
 
 function showToast(message, type = 'info') {
   const stack = document.getElementById('toast-stack');
@@ -244,6 +246,12 @@ function loadActiveSession(preferredTab = null, subScreen = null) {
   renderBottomNav();
   renderActiveTab();
   syncSpotifyMiniPlayer(buildContext());
+
+  clearInterval(heartbeatIntervalId);
+  sendHeartbeat(activeUser, activeTab);
+  heartbeatIntervalId = setInterval(() => {
+    if (activeUser && !document.hidden) sendHeartbeat(activeUser, activeTab);
+  }, 60000);
 }
 
 function syncImpersonateBanner() {
@@ -327,21 +335,27 @@ function renderActiveTab() {
 
   switch (activeTab) {
     case 'workouts':
+      trackFeature(activeUser, 'workouts');
       renderWorkoutsTab(container, ctx);
       break;
     case 'atlas':
+      trackFeature(activeUser, 'atlas');
       renderAtlasTab(container, ctx);
       break;
     case 'progress':
+      trackFeature(activeUser, 'progress');
       renderProgressTab(container, ctx);
       break;
     case 'nutrition':
+      trackFeature(activeUser, 'nutrition');
       renderNutritionTab(container, ctx);
       break;
     case 'spotify':
+      trackFeature(activeUser, 'spotify');
       renderSpotifyTab(container, ctx);
       break;
     case 'profile':
+      trackFeature(activeUser, 'profile');
       renderProfileTab(container, ctx);
       break;
     default:
@@ -384,6 +398,7 @@ function bindAuthEvents() {
     const res = auth.login(fd.get('identifier'), fd.get('password'));
     if (!res.ok) return showAuthErr(res.error);
     showAuthErr('');
+    trackFeature(res.user, 'login', 'Login');
     showToast(`Bem-vindo, ${res.user.name}!`, 'success');
     loadActiveSession('workouts');
   });
@@ -405,6 +420,7 @@ function bindAuthEvents() {
     if (!res.ok) return showAuthErr(res.error);
     showAuthErr('');
     auth.startSessionForUser(res.user.uid);
+    trackFeature(res.user, 'register', 'Nova conta');
     showToast('Conta gratuita criada!', 'success');
     loadActiveSession('workouts');
   });
