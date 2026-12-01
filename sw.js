@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piff-paff-gym-v2.27.0';
+const CACHE_NAME = 'piff-paff-gym-v2.27.1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -147,7 +147,7 @@ self.addEventListener('fetch', (event) => {
           status: response.status,
           headers: {
             'Content-Type': 'application/x-apple-aspen-config',
-            'Content-Disposition': 'inline; filename="Piff-Paff-Gym.mobileconfig"',
+            'Content-Disposition': 'attachment; filename="Piff-Paff-Gym.mobileconfig"',
             'Cache-Control': 'no-cache',
           },
         });

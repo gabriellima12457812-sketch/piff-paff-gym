@@ -25,16 +25,16 @@
       background: #121216;
       border: 1px solid rgba(16,185,129,0.32);
       border-radius: 24px;
-      padding: 28px 22px;
+      padding: 26px 20px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
     .logo {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       border-radius: 18px;
       border: 2px solid rgba(16,185,129,0.5);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .pill {
       display: inline-block;
@@ -49,20 +49,20 @@
       margin-bottom: 10px;
     }
     h1 { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
-    p.sub { margin: 0 0 18px; color: #a1a1aa; font-size: 13.5px; line-height: 1.45; }
+    p.sub { margin: 0 0 16px; color: #a1a1aa; font-size: 13.5px; line-height: 1.45; }
     .steps {
       text-align: left;
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
       font-size: 13px;
       color: #d4d4d8;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .steps ol { margin: 6px 0 0; padding-left: 18px; }
-    .steps li { margin-bottom: 6px; }
+    .steps li { margin-bottom: 5px; }
     .btn {
       width: 100%;
       padding: 15px 18px;
@@ -85,10 +85,22 @@
       font-size: 14px;
       font-weight: 700;
     }
+    .alt-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
     .warn {
-      margin-top: 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.38);
       font-size: 12px;
-      color: #f59e0b;
+      color: #fde68a;
       display: none;
     }
     .status {
@@ -102,16 +114,20 @@
 <body>
   <main class="card">
     <img src="./icons/icon-192.png" alt="Piff Paff Gym" class="logo" />
-    <div><span class="pill">INSTALAÇÃO OFICIAL · v2.25</span></div>
+    <div><span class="pill">INSTALAÇÃO OFICIAL · v2.27</span></div>
     <h1>Piff Paff Gym</h1>
-    <p class="sub">Instale o aplicativo atualizado em tela cheia no seu iPhone via Perfil iOS oficial.</p>
+    <p class="sub">Instale o aplicativo em tela cheia no seu iPhone via Perfil iOS oficial.</p>
+
+    <div id="safari-warn" class="warn">
+      ⚠️ Você abriu dentro do WhatsApp/Instagram ou Chrome. Toque em <strong>Abrir no Safari</strong> (ícone de bússola) — a Apple só permite baixar perfis iOS pelo <strong>Safari</strong>!
+    </div>
 
     <div class="steps">
-      <strong>Passo a passo no iPhone (abra no Safari):</strong>
+      <strong>Passo a passo no Safari do iPhone:</strong>
       <ol>
-        <li>Toque em <strong>Baixar Perfil Oficial (iOS)</strong> abaixo e toque em <strong>Permitir</strong>.</li>
-        <li>Abra <strong>Ajustes</strong> do iPhone → toque em <strong>Perfil Baixado</strong> (no topo).</li>
-        <li>Toque em <strong>Instalar</strong> → digite sua senha → pronto!</li>
+        <li>Toque no botão verde <strong>Baixar Perfil Oficial (iOS)</strong> abaixo e selecione <strong>Permitir</strong>.</li>
+        <li>Abra os <strong>Ajustes</strong> do iPhone → toque em <strong>Perfil Baixado</strong> (no topo).</li>
+        <li>Toque em <strong>Instalar</strong> → digite seu código → pronto!</li>
       </ol>
     </div>
 
@@ -119,12 +135,13 @@
       🍎 Baixar Perfil Oficial (iOS)
     </button>
 
-    <a href="./index.html" class="btn btn-ghost">Abrir o App Agora →</a>
+    <a href="./assets/piff-paff-gym.mobileconfig" class="alt-link" id="direct-file-link">
+      Link direto do arquivo .mobileconfig
+    </a>
+
+    <a href="./index.html" class="btn btn-ghost">Abrir o App Direto no Navegador →</a>
 
     <div id="status-msg" class="status"></div>
-    <div id="safari-warn" class="warn">
-      ⚠️ Abra esta página no <strong>Safari</strong> (navegadores dentro do WhatsApp/Instagram bloqueiam perfis iOS).
-    </div>
   </main>
 
   <script>
@@ -134,20 +151,53 @@
       document.getElementById('safari-warn').style.display = 'block';
     }
 
+    // Registra o Service Worker imediatamente para entregar o .mobileconfig com MIME oficial Apple via HTTPS real
+    let swReadyPromise = Promise.resolve(false);
+    if ('serviceWorker' in navigator) {
+      swReadyPromise = navigator.serviceWorker
+        .register('./sw.js', { scope: './' })
+        .then(() => navigator.serviceWorker.ready)
+        .then(() => {
+          if (navigator.serviceWorker.controller) return true;
+          return new Promise((resolve) => {
+            const onCtrl = () => {
+              navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+              resolve(true);
+            };
+            navigator.serviceWorker.addEventListener('controllerchange', onCtrl);
+            setTimeout(() => resolve(Boolean(navigator.serviceWorker.controller)), 1600);
+          });
+        })
+        .catch(() => false);
+    }
+
     document.getElementById('btn-install-profile').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-install-profile');
       const status = document.getElementById('status-msg');
+      btn.disabled = true;
       status.textContent = 'Preparando perfil oficial Apple...';
+
       try {
-        const res = await fetch('./assets/piff-paff-gym.mobileconfig?v=225');
+        const hasSw = await swReadyPromise;
+        if (hasSw && navigator.serviceWorker.controller) {
+          status.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
+          window.location.href = './assets/piff-paff-gym.mobileconfig?t=' + Date.now();
+          return;
+        }
+
+        // Fallback sem data: URI (iOS 17/18 bloqueia data: URI): usa Blob com MIME oficial Apple
+        const res = await fetch('./assets/piff-paff-gym.mobileconfig?t=' + Date.now());
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const bytes = new Uint8Array(await res.arrayBuffer());
-        let bin = '';
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        const dataUri = 'data:application/x-apple-aspen-config;base64,' + btoa(bin);
+        const buf = await res.arrayBuffer();
+        const blob = new Blob([buf], { type: 'application/x-apple-aspen-config' });
+        const blobUrl = URL.createObjectURL(blob);
         status.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
-        window.location.href = dataUri;
+        window.location.href = blobUrl;
       } catch (err) {
-        status.textContent = 'Erro ao preparar perfil. Tente abrir direto no Safari.';
+        status.textContent = 'Baixando arquivo diretamente...';
+        window.location.href = './assets/piff-paff-gym.mobileconfig';
+      } finally {
+        setTimeout(() => { btn.disabled = false; }, 1800);
       }
     });
   </script>

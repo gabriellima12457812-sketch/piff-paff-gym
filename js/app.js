@@ -78,13 +78,12 @@ async function downloadIosMobileconfig() {
       window.location.href = `./assets/piff-paff-gym.mobileconfig?t=${Date.now()}`;
       return;
     }
-    // Fallback imediato (1ª visita): converte para Data URI com MIME oficial da Apple
+    // Fallback imediato (1ª visita): Blob com MIME oficial da Apple (evita bloqueio de data: URI no iOS 17/18)
     const res = await fetch(`./assets/piff-paff-gym.mobileconfig?t=${Date.now()}`);
     if (!res.ok) throw new Error('Falha ao baixar perfil');
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    let bin = '';
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    window.location.href = `data:application/x-apple-aspen-config;base64,${btoa(bin)}`;
+    const buf = await res.arrayBuffer();
+    const blob = new Blob([buf], { type: 'application/x-apple-aspen-config' });
+    window.location.href = URL.createObjectURL(blob);
   } catch {
     window.location.href = './instalar.html';
   }
