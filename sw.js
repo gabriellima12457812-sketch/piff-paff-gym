@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piff-paff-gym-v2.27.2';
+const CACHE_NAME = 'piff-paff-gym-v2.27.3';
 
 const CORE_PRECACHE = [
   './',

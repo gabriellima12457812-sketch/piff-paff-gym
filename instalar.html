@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Instalar Piff Paff Gym — Perfil Oficial iOS</title>
+  <title>Instalar Piff Paff Gym — iPhone & Android</title>
   <meta name="theme-color" content="#09090b" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <style>
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 25%, rgba(16,185,129,0.16), #09090b 65%);
+      background: radial-gradient(circle at 50% 20%, rgba(16,185,129,0.16), #09090b 65%);
       color: #fafafa;
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
       display: flex;
@@ -21,7 +23,7 @@
       touch-action: manipulation;
     }
     .card {
-      width: min(420px, 92vw);
+      width: min(430px, 92vw);
       background: #121216;
       border: 1px solid rgba(16,185,129,0.32);
       border-radius: 24px;
@@ -49,7 +51,38 @@
       margin-bottom: 10px;
     }
     h1 { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
-    p.sub { margin: 0 0 16px; color: #a1a1aa; font-size: 13.5px; line-height: 1.45; }
+    p.sub { margin: 0 0 14px; color: #a1a1aa; font-size: 13.5px; line-height: 1.45; }
+
+    .os-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #09090b;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .os-btn {
+      border: none;
+      background: transparent;
+      color: #a1a1aa;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .os-btn.active {
+      background: rgba(16,185,129,0.18);
+      color: #6ee7b7;
+      box-shadow: inset 0 0 0 1px rgba(16,185,129,0.45);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
     .steps {
       text-align: left;
       background: rgba(255,255,255,0.03);
@@ -68,15 +101,18 @@
       padding: 15px 18px;
       border-radius: 14px;
       border: none;
-      background: #10b981;
-      color: #09090b;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150e;
+      font-family: inherit;
       font-size: 16px;
       font-weight: 900;
       cursor: pointer;
       display: block;
       text-decoration: none;
+      box-shadow: 0 10px 26px rgba(16,185,129,0.28);
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
     .btn-ghost {
       margin-top: 10px;
       background: transparent;
@@ -84,6 +120,7 @@
       color: #e4e4e7;
       font-size: 14px;
       font-weight: 700;
+      box-shadow: none;
     }
     .alt-link {
       display: inline-block;
@@ -94,7 +131,7 @@
       text-decoration: underline;
     }
     .warn {
-      margin-top: 12px;
+      margin-bottom: 14px;
       padding: 10px 12px;
       border-radius: 12px;
       background: rgba(245,158,11,0.12);
@@ -102,6 +139,8 @@
       font-size: 12px;
       color: #fde68a;
       display: none;
+      text-align: left;
+      line-height: 1.45;
     }
     .status {
       margin-top: 10px;
@@ -109,52 +148,150 @@
       color: #34d399;
       min-height: 18px;
     }
+    .installed-box {
+      display: none;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .installed-box strong { display: block; font-size: 16px; color: #6ee7b7; margin-bottom: 4px; }
+    .installed-box span { font-size: 13px; color: #d4d4d8; }
   </style>
 </head>
 <body>
   <main class="card">
     <img src="./icons/icon-192.png" alt="Piff Paff Gym" class="logo" />
-    <div><span class="pill">INSTALAÇÃO OFICIAL · v2.27</span></div>
+    <div><span class="pill" id="os-detected-pill">INSTALAÇÃO OFICIAL · IPHONE & ANDROID</span></div>
     <h1>Piff Paff Gym</h1>
-    <p class="sub">Instale o aplicativo em tela cheia no seu iPhone via Perfil iOS oficial.</p>
+    <p class="sub">Instale o aplicativo em tela cheia no seu celular com atualizações automáticas.</p>
 
-    <div id="safari-warn" class="warn">
-      ⚠️ Você abriu dentro do WhatsApp/Instagram ou Chrome. Toque em <strong>Abrir no Safari</strong> (ícone de bússola) — a Apple só permite baixar perfis iOS pelo <strong>Safari</strong>!
+    <div id="installed-box" class="installed-box">
+      <strong>✓ Aplicativo já instalado!</strong>
+      <span>Você já está no modo aplicativo nativo.</span>
     </div>
 
-    <div class="steps">
-      <strong>Passo a passo no Safari do iPhone:</strong>
-      <ol>
-        <li>Toque no botão verde <strong>Baixar Perfil Oficial (iOS)</strong> abaixo e selecione <strong>Permitir</strong>.</li>
-        <li>Abra os <strong>Ajustes</strong> do iPhone → toque em <strong>Perfil Baixado</strong> (no topo).</li>
-        <li>Toque em <strong>Instalar</strong> → digite seu código → pronto!</li>
-      </ol>
+    <div id="inapp-warn" class="warn"></div>
+
+    <!-- Seletor automático (detecta o aparelho, mas permite alternar se quiser) -->
+    <div class="os-switch" id="os-switch">
+      <button type="button" class="os-btn" data-os="ios">🍎 iPhone (iOS)</button>
+      <button type="button" class="os-btn" data-os="android">🤖 Android</button>
     </div>
 
-    <button id="btn-install-profile" class="btn" type="button">
-      🍎 Baixar Perfil Oficial (iOS)
-    </button>
+    <!-- PAINEL IPHONE -->
+    <section id="panel-ios" class="panel">
+      <div class="steps">
+        <strong>Passo a passo no Safari do iPhone:</strong>
+        <ol>
+          <li>Toque no botão verde <strong>Baixar Perfil Oficial (iOS)</strong> abaixo e selecione <strong>Permitir</strong>.</li>
+          <li>Abra os <strong>Ajustes</strong> do iPhone → toque em <strong>Perfil Baixado</strong> (no topo).</li>
+          <li>Toque em <strong>Instalar</strong> → digite seu código → pronto!</li>
+        </ol>
+      </div>
 
-    <a href="./assets/piff-paff-gym.mobileconfig" class="alt-link" id="direct-file-link">
-      Link direto do arquivo .mobileconfig
-    </a>
+      <button id="btn-install-ios" class="btn" type="button">
+        🍎 Baixar Perfil Oficial (iOS)
+      </button>
 
-    <a href="./index.html" class="btn btn-ghost">Abrir o App Direto no Navegador →</a>
+      <a href="./assets/piff-paff-gym.mobileconfig" class="alt-link">
+        Link direto do arquivo .mobileconfig
+      </a>
+    </section>
+
+    <!-- PAINEL ANDROID -->
+    <section id="panel-android" class="panel">
+      <div class="steps">
+        <strong>Passo a passo no Chrome do Android:</strong>
+        <ol>
+          <li>Toque no botão verde <strong>Instalar App no Android</strong> abaixo e confirme em <strong>Instalar</strong>.</li>
+          <li>Se não abrir a janela na hora, toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do Chrome → <strong>Instalar aplicativo</strong>.</li>
+          <li>Pronto! O ícone do <strong>Piff Paff Gym</strong> aparece na sua tela inicial em tela cheia.</li>
+        </ol>
+      </div>
+
+      <button id="btn-install-android" class="btn" type="button">
+        🤖 Instalar App no Android (1 Toque)
+      </button>
+    </section>
+
+    <a href="./index.html" class="btn btn-ghost">⚡ Abrir o App Agora →</a>
 
     <div id="status-msg" class="status"></div>
   </main>
 
   <script>
     const ua = navigator.userAgent || '';
-    const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Line|TikTok|CriOS|FxiOS/i.test(ua);
-    if (isInApp) {
-      document.getElementById('safari-warn').style.display = 'block';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    const isInApp = /FBAN|FBAV|Instagram|WhatsApp|Line|TikTok/i.test(ua);
+    const isIosNonSafari = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    const statusEl = document.getElementById('status-msg');
+    const warnEl = document.getElementById('inapp-warn');
+    const pillEl = document.getElementById('os-detected-pill');
+    const iosBtn = document.getElementById('btn-install-ios');
+    const androidBtn = document.getElementById('btn-install-android');
+
+    let selectedOS = isAndroid ? 'android' : 'ios';
+    let deferredAndroidPrompt = null;
+
+    function syncOsUI() {
+      document.querySelectorAll('[data-os]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.os === selectedOS);
+      });
+      document.getElementById('panel-ios').classList.toggle('active', selectedOS === 'ios');
+      document.getElementById('panel-android').classList.toggle('active', selectedOS === 'android');
+
+      if (pillEl) {
+        pillEl.textContent = selectedOS === 'android'
+          ? '🤖 ANDROID DETECTADO · v2.27'
+          : '🍎 IPHONE DETECTADO · v2.27';
+      }
+
+      if (warnEl) {
+        if (selectedOS === 'ios' && (isInApp || isIosNonSafari)) {
+          warnEl.innerHTML = '⚠️ Abra esta página no <strong>Safari</strong> (toque na bússola / "Abrir no navegador"). A Apple só libera o perfil iOS pelo Safari.';
+          warnEl.style.display = 'block';
+        } else if (selectedOS === 'android' && isInApp) {
+          warnEl.innerHTML = '⚠️ Você abriu dentro do WhatsApp/Instagram. Toque nos <strong>3 pontinhos (⋮) → Abrir no Chrome</strong> para instalar o aplicativo.';
+          warnEl.style.display = 'block';
+        } else {
+          warnEl.style.display = 'none';
+        }
+      }
     }
 
-    // Garante que o Service Worker assuma o controle na 1ª visita de qualquer iPhone novo (< 300ms)
-    const statusEl = document.getElementById('status-msg');
-    const installBtn = document.getElementById('btn-install-profile');
+    if (isStandalone) {
+      document.getElementById('installed-box').style.display = 'block';
+    }
 
+    document.querySelectorAll('[data-os]').forEach((b) => {
+      b.addEventListener('click', () => {
+        selectedOS = b.dataset.os;
+        syncOsUI();
+      });
+    });
+
+    syncOsUI();
+
+    // Captura instalador nativo 1-toque do Android Chrome
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredAndroidPrompt = e;
+      if (selectedOS === 'android' && statusEl) {
+        statusEl.textContent = '✓ Instalador do Android pronto! Toque no botão verde acima.';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredAndroidPrompt = null;
+      if (statusEl) statusEl.textContent = '✓ Piff Paff Gym instalado com sucesso no seu celular!';
+    });
+
+    // Registra Service Worker instantâneo (<200ms) para iOS .mobileconfig + PWA Android
     async function ensureSwController() {
       if (!('serviceWorker' in navigator)) return false;
       try {
@@ -175,15 +312,14 @@
     }
 
     const swPromise = ensureSwController().then((ok) => {
-      if (ok && statusEl && !statusEl.textContent) {
+      if (ok && selectedOS === 'ios' && statusEl && !statusEl.textContent) {
         statusEl.textContent = '✓ Pronto! Toque no botão verde acima para baixar o perfil.';
       }
       return ok;
     });
 
-    // Se recarregou automaticamente para ativar o controller na 1ª visita, dispara o perfil na hora
     const params = new URLSearchParams(window.location.search);
-    if (params.get('go') === '1') {
+    if (params.get('go') === '1' && isIOS) {
       swPromise.then((ok) => {
         if (ok && navigator.serviceWorker.controller) {
           statusEl.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
@@ -192,10 +328,10 @@
       });
     }
 
-    installBtn.addEventListener('click', async () => {
-      installBtn.disabled = true;
+    // Ação iPhone (.mobileconfig)
+    iosBtn?.addEventListener('click', async () => {
+      iosBtn.disabled = true;
       statusEl.textContent = 'Ativando instalador oficial Apple...';
-
       try {
         const hasSw = await swPromise;
         if (hasSw && navigator.serviceWorker.controller) {
@@ -203,20 +339,35 @@
           window.location.href = './assets/piff-paff-gym.mobileconfig?t=' + Date.now();
           return;
         }
-
-        // Se for a 1ª visita e o Safari ainda não anexou o controller nesta aba, recarrega 1x já disparando o perfil
         if ('serviceWorker' in navigator && params.get('go') !== '1') {
           statusEl.textContent = 'Preparando 1ª instalação no Safari...';
           window.location.replace('./instalar.html?go=1&t=' + Date.now());
           return;
         }
-
-        // Último recurso (ex: aba Privada do Safari sem SW): entrega o arquivo diretamente
         statusEl.textContent = 'Baixando arquivo .mobileconfig...';
         window.location.href = './assets/piff-paff-gym.mobileconfig?t=' + Date.now();
       } finally {
-        setTimeout(() => { installBtn.disabled = false; }, 2000);
+        setTimeout(() => { iosBtn.disabled = false; }, 2000);
       }
+    });
+
+    // Ação Android (PWA 1-Toque Chrome)
+    androidBtn?.addEventListener('click', async () => {
+      if (deferredAndroidPrompt) {
+        statusEl.textContent = 'Abrindo instalador do Android...';
+        deferredAndroidPrompt.prompt();
+        const choice = await deferredAndroidPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          statusEl.textContent = '✓ Instalando Piff Paff Gym na sua tela inicial!';
+        } else {
+          statusEl.textContent = 'Toque novamente quando quiser instalar.';
+        }
+        deferredAndroidPrompt = null;
+        return;
+      }
+
+      // Se o navegador não liberou prompt automático (ex: já instalado ou browser alternativo)
+      statusEl.textContent = 'Toque nos 3 pontinhos (⋮) do Chrome lá em cima → "Instalar aplicativo"!';
     });
   </script>
 </body>
