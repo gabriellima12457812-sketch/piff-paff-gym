@@ -1,9 +1,13 @@
-const CACHE_NAME = 'piff-paff-gym-v2.27.1';
+const CACHE_NAME = 'piff-paff-gym-v2.27.2';
 
-const PRECACHE_ASSETS = [
+const CORE_PRECACHE = [
   './',
   './index.html',
+  './instalar.html',
   './manifest.json',
+];
+
+const PRECACHE_ASSETS = [
   './css/styles.css',
   './vendor/chart.umd.min.js',
   './assets/atlas-front.jpg',
@@ -103,23 +107,23 @@ const PRECACHE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
+  // Pré-cache ultrarrápido (<200ms) para assumir o controle na 1ª visita do iPhone (essencial para .mobileconfig)
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_PRECACHE)).catch(() => {})
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((oldKey) => caches.delete(oldKey))
-      )
-    )
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((oldKey) => caches.delete(oldKey)));
+      await self.clients.claim();
+      // Pré-aquece o restante dos assets em segundo plano sem atrasar o primeiro clique
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS)).catch(() => {});
+    })()
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {

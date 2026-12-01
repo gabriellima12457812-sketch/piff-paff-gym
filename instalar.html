@@ -151,53 +151,71 @@
       document.getElementById('safari-warn').style.display = 'block';
     }
 
-    // Registra o Service Worker imediatamente para entregar o .mobileconfig com MIME oficial Apple via HTTPS real
-    let swReadyPromise = Promise.resolve(false);
-    if ('serviceWorker' in navigator) {
-      swReadyPromise = navigator.serviceWorker
-        .register('./sw.js', { scope: './' })
-        .then(() => navigator.serviceWorker.ready)
-        .then(() => {
-          if (navigator.serviceWorker.controller) return true;
-          return new Promise((resolve) => {
-            const onCtrl = () => {
-              navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
-              resolve(true);
-            };
-            navigator.serviceWorker.addEventListener('controllerchange', onCtrl);
-            setTimeout(() => resolve(Boolean(navigator.serviceWorker.controller)), 1600);
-          });
-        })
-        .catch(() => false);
+    // Garante que o Service Worker assuma o controle na 1ª visita de qualquer iPhone novo (< 300ms)
+    const statusEl = document.getElementById('status-msg');
+    const installBtn = document.getElementById('btn-install-profile');
+
+    async function ensureSwController() {
+      if (!('serviceWorker' in navigator)) return false;
+      try {
+        await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        await navigator.serviceWorker.ready;
+        if (navigator.serviceWorker.controller) return true;
+        return await new Promise((resolve) => {
+          const onCtrl = () => {
+            navigator.serviceWorker.removeEventListener('controllerchange', onCtrl);
+            resolve(true);
+          };
+          navigator.serviceWorker.addEventListener('controllerchange', onCtrl);
+          setTimeout(() => resolve(Boolean(navigator.serviceWorker.controller)), 2800);
+        });
+      } catch {
+        return false;
+      }
     }
 
-    document.getElementById('btn-install-profile').addEventListener('click', async () => {
-      const btn = document.getElementById('btn-install-profile');
-      const status = document.getElementById('status-msg');
-      btn.disabled = true;
-      status.textContent = 'Preparando perfil oficial Apple...';
+    const swPromise = ensureSwController().then((ok) => {
+      if (ok && statusEl && !statusEl.textContent) {
+        statusEl.textContent = '✓ Pronto! Toque no botão verde acima para baixar o perfil.';
+      }
+      return ok;
+    });
+
+    // Se recarregou automaticamente para ativar o controller na 1ª visita, dispara o perfil na hora
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('go') === '1') {
+      swPromise.then((ok) => {
+        if (ok && navigator.serviceWorker.controller) {
+          statusEl.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
+          window.location.href = './assets/piff-paff-gym.mobileconfig?t=' + Date.now();
+        }
+      });
+    }
+
+    installBtn.addEventListener('click', async () => {
+      installBtn.disabled = true;
+      statusEl.textContent = 'Ativando instalador oficial Apple...';
 
       try {
-        const hasSw = await swReadyPromise;
+        const hasSw = await swPromise;
         if (hasSw && navigator.serviceWorker.controller) {
-          status.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
+          statusEl.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
           window.location.href = './assets/piff-paff-gym.mobileconfig?t=' + Date.now();
           return;
         }
 
-        // Fallback sem data: URI (iOS 17/18 bloqueia data: URI): usa Blob com MIME oficial Apple
-        const res = await fetch('./assets/piff-paff-gym.mobileconfig?t=' + Date.now());
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const buf = await res.arrayBuffer();
-        const blob = new Blob([buf], { type: 'application/x-apple-aspen-config' });
-        const blobUrl = URL.createObjectURL(blob);
-        status.textContent = 'Toque em "Permitir" e depois vá em Ajustes → Perfil Baixado!';
-        window.location.href = blobUrl;
-      } catch (err) {
-        status.textContent = 'Baixando arquivo diretamente...';
-        window.location.href = './assets/piff-paff-gym.mobileconfig';
+        // Se for a 1ª visita e o Safari ainda não anexou o controller nesta aba, recarrega 1x já disparando o perfil
+        if ('serviceWorker' in navigator && params.get('go') !== '1') {
+          statusEl.textContent = 'Preparando 1ª instalação no Safari...';
+          window.location.replace('./instalar.html?go=1&t=' + Date.now());
+          return;
+        }
+
+        // Último recurso (ex: aba Privada do Safari sem SW): entrega o arquivo diretamente
+        statusEl.textContent = 'Baixando arquivo .mobileconfig...';
+        window.location.href = './assets/piff-paff-gym.mobileconfig?t=' + Date.now();
       } finally {
-        setTimeout(() => { btn.disabled = false; }, 1800);
+        setTimeout(() => { installBtn.disabled = false; }, 2000);
       }
     });
   </script>
