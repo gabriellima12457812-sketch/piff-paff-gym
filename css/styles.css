@@ -4325,3 +4325,170 @@ select {
   color: var(--text-secondary);
 }
 
+/* ============================================================================
+   CORRIDA & CAMINHADA DETALHADA + ESTÚDIO DE POST INSTAGRAM (3 MODELOS)
+   ============================================================================ */
+.cardio-zone-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.cardio-sub-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cardio-live-map-card {
+  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1), rgba(9, 9, 11, 0.92));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-lg);
+  min-height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.cardio-live-map-svg {
+  width: 100%;
+  height: 128px;
+  display: block;
+}
+
+.cardio-map-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  padding: 10px 12px;
+}
+
+.cardio-map-placeholder span {
+  font-size: 22px;
+}
+
+.cardio-map-placeholder small {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  max-width: 260px;
+}
+
+.cardio-metrics-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cardio-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.cardio-detail-pill {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cardio-detail-pill span {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.cardio-detail-pill strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cardio-splits-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.split-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  font-size: 11px;
+  color: #a7f3d0;
+}
+
+.cardio-hist-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cardio-post-mini-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.cardio-loc-row {
+  display: flex;
+  gap: 8px;
+}
+
+.cardio-loc-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardio-post-preview-wrap {
+  width: 100%;
+  max-width: 310px;
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid rgba(16, 185, 129, 0.45);
+  background: #09090b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+.cardio-post-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cardio-post-loading {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+
