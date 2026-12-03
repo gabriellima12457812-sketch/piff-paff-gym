@@ -11,6 +11,10 @@ import {
   renderCardioPostCanvas,
   shareOrDownloadCardioPost,
 } from './cardio-poster.js';
+import { mountCardio3DMap } from './cardio-map3d.js';
+
+let active3DMapCtrl = null;
+let showLive3DMap = false;
 
 const CARDIO_MODES = {
   walk: {
@@ -547,8 +551,31 @@ function renderCardioPostStudio(container, ctx, session, onBack) {
           </button>
         </div>
       </section>
+
+      <!-- Mapa 3D Interativo Estilo Google Earth da Rota -->
+      <section class="card mb-16">
+        <div class="card-header-flex mb-8">
+          <div>
+            <div class="mini-eyebrow text-emerald">SATÉLITE 3D · ESTILO GOOGLE EARTH</div>
+            <h3 class="card-title">Explorar Trajeto em 3D</h3>
+          </div>
+          <button type="button" class="pill-btn-mini" id="btn-studio-snap-3d">📸 Usar 3D no Post</button>
+        </div>
+        <div id="studio-map3d-mount"></div>
+      </section>
     </div>
   `;
+
+  if (active3DMapCtrl) {
+    active3DMapCtrl.destroy();
+    active3DMapCtrl = null;
+  }
+  const studioMapMount = container.querySelector('#studio-map3d-mount');
+  if (studioMapMount) {
+    mountCardio3DMap(studioMapMount, session.routePoints, { heightPx: 290 }).then((ctrl) => {
+      active3DMapCtrl = ctrl;
+    });
+  }
 
   const paintPreview = async () => {
     const wrap = container.querySelector('#cardio-post-preview');
@@ -572,7 +599,26 @@ function renderCardioPostStudio(container, ctx, session, onBack) {
 
   paintPreview();
 
+  container.querySelector('#btn-studio-snap-3d')?.addEventListener('click', () => {
+    const snap = active3DMapCtrl?.getSnapshotDataUrl();
+    if (!snap) {
+      ctx.toast('Aguarde o mapa 3D carregar completamente para capturar.', 'info');
+      return;
+    }
+    postStudio.model = 'overlay';
+    postStudio.customPhotoUrl = snap;
+    session.savedPostModel = 'overlay';
+    ctx.saveData();
+    ctx.toast('🌍 Captura do Mapa 3D aplicada no seu Post!', 'success');
+    renderCardioPostStudio(container, ctx, session, onBack);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   container.querySelector('#btn-studio-back')?.addEventListener('click', () => {
+    if (active3DMapCtrl) {
+      active3DMapCtrl.destroy();
+      active3DMapCtrl = null;
+    }
     postStudio.sessionId = null;
     postStudio.customPhotoUrl = null;
     renderCardioScreen(container, ctx, onBack);
@@ -737,10 +783,22 @@ export function renderCardioScreen(container, ctx, onBack) {
           <span class="cardio-sub-pill" id="cardio-pts-count">${cardioState.routePoints.length} pts GPS</span>
         </div>
 
-        <!-- Mapa da Rota em Tempo Real -->
-        <div class="cardio-live-map-card mt-12" id="cardio-live-map-box">
-          ${buildLiveRouteSvg(cardioState.routePoints)}
+        <!-- Mapa da Rota em Tempo Real (2D GPS ou 3D Satélite Google Earth) -->
+        <div class="card-header-flex mt-12 mb-6">
+          <span class="mini-eyebrow">MAPA DO PERCURSO</span>
+          <button type="button" class="pill-btn-mini ${showLive3DMap ? 'active' : ''}" id="btn-toggle-live-3d">
+            ${showLive3DMap ? '🛰️ Ver Traçado 2D' : '🌍 Abrir Mapa 3D (Earth)'}
+          </button>
         </div>
+        ${
+          showLive3DMap
+            ? `<div id="cardio-live-3d-mount" class="mb-10"></div>`
+            : `
+              <div class="cardio-live-map-card" id="cardio-live-map-box">
+                ${buildLiveRouteSvg(cardioState.routePoints)}
+              </div>
+            `
+        }
 
         <!-- 6 Métricas Detalhadas ao Vivo -->
         <div class="cardio-metrics-grid-6 mt-12">
@@ -855,11 +913,33 @@ export function renderCardioScreen(container, ctx, onBack) {
     </div>
   `;
 
+  if (active3DMapCtrl) {
+    active3DMapCtrl.destroy();
+    active3DMapCtrl = null;
+  }
+  if (showLive3DMap) {
+    const live3dMount = container.querySelector('#cardio-live-3d-mount');
+    if (live3dMount) {
+      mountCardio3DMap(live3dMount, cardioState.routePoints, { heightPx: 270 }).then((ctrl) => {
+        active3DMapCtrl = ctrl;
+      });
+    }
+  }
+
   if (cardioState.running && !cardioState.tickInterval) {
     cardioState.tickInterval = setInterval(() => updateLiveCardioDom(weightKg), 500);
   }
 
+  container.querySelector('#btn-toggle-live-3d')?.addEventListener('click', () => {
+    showLive3DMap = !showLive3DMap;
+    renderCardioScreen(container, ctx, onBack);
+  });
+
   container.querySelector('#btn-back-cardio-home')?.addEventListener('click', () => {
+    if (active3DMapCtrl) {
+      active3DMapCtrl.destroy();
+      active3DMapCtrl = null;
+    }
     if (typeof onBack === 'function') onBack();
   });
 
