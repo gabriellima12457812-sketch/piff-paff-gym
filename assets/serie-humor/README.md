@@ -5,7 +5,7 @@ Pacote de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 
 ## Estrutura de Pastas
 
 - `personagens/` — Cards visuais individuais em alta resolução (1080×1440 JPG) dos 6 personagens + Galeria Completa do Elenco (`00-galeria-elenco-completo.jpg`).
-- `sprites/` — Recortes PNG com fundo transparente (`maromba_raiz.png`, `frango_iniciante.png`, `seco_definido.png`, `falso_magro.png`, `personal_paciente.png`, `mascote_biceps.png`, `mascote_coracao.png`, `mascote_lombar.png`), catálogo JSON (`elenco-componentes.json`), módulo Canvas (`elenco-componentes.js`) e **biblioteca de rigs 2D articulados com walk-cycle e lip-sync automático (`elenco-rigs.js`)**.
+- `sprites/` — Recortes PNG com fundo transparente (`maromba_raiz.png`, `frango_iniciante.png`, `seco_definido.png`, `falso_magro.png`, `personal_paciente.png`, `mascote_biceps.png`, `mascote_coracao.png`, `mascote_lombar.png`), catálogo JSON (`elenco-componentes.json`) e módulo reutilizável Canvas/JS (`elenco-componentes.js`).
 - `episodios/` — Vídeo Piloto completo (`ep01-treino-completo-de-biceps-9x16.mp4`) e capa vertical 9:16 (`ep01-capa-9x16.jpg`).
 - `pack-serie-humor-ep01-completo.zip` — Pacote completo em 1 clique com o MP4 final, todos os cards, sprites PNG e componentes reutilizáveis.
 
