@@ -767,6 +767,17 @@
     </div>
 
     <div class="zip-grid">
+      <a class="zip-card" style="border-color: rgba(16, 185, 129, 0.78); background: linear-gradient(135deg, rgba(10, 34, 28, 0.96), rgba(14, 20, 28, 0.96));" href="./assets/serie-humor/pack-serie-humor-ep01-completo.zip" download="pack-serie-humor-ep01-completo.zip">
+        <div class="zip-left">
+          <div class="zip-icon-box" style="background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.55);">🎭</div>
+          <div class="zip-details">
+            <h3>Pack Série Humor · Ep. 01 + Elenco (.ZIP)</h3>
+            <span>26,6 MB · Vídeo Piloto 9:16 (19,7 MB) + 6 Cards HD + 8 Sprites PNG</span>
+          </div>
+        </div>
+        <div class="zip-action-pill">⬇️ Baixar ZIP</div>
+      </a>
+
       <a class="zip-card" style="border-color: rgba(245, 158, 11, 0.6); background: linear-gradient(135deg, rgba(30, 24, 18, 0.95), rgba(18, 18, 23, 0.95));" href="./assets/catalogo/pack-sofa-849-completo.zip" download="pack-sofa-849-completo.zip">
         <div class="zip-left">
           <div class="zip-icon-box" style="background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4);">🛋️</div>
@@ -823,7 +834,15 @@
     <!-- TABS -->
     <div class="tabs-wrapper">
       <div class="tabs" id="tabsNav">
-        <button type="button" class="tab-btn active" data-tab="videos10">
+        <button type="button" class="tab-btn active" data-tab="serieHumor">
+          🎭 Série Humor (Ep. 01)
+          <span class="tab-count" id="count-serieHumor">9</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="spritesHumor">
+          🧩 Sprites PNG
+          <span class="tab-count" id="count-spritesHumor">8</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="videos10">
           🎬 10 Vídeos
           <span class="tab-count" id="count-videos10">10</span>
         </button>
@@ -879,6 +898,27 @@
      * Você pode adicionar, editar ou substituir qualquer vídeo/foto aqui facilmente!
      */
     const CATALOG = {
+      serieHumor: [
+        { title: 'Ep. 01 · O "Treino Completo" de Bíceps (Piloto ~68s)', type: 'MP4 · 9:16 1080×1920', file: './assets/serie-humor/episodios/ep01-treino-completo-de-biceps-9x16.mp4', thumb: './assets/serie-humor/episodios/ep01-capa-9x16.jpg', mime: 'video/mp4' },
+        { title: 'Capa Ep. 01 · O "Treino Completo" de Bíceps', type: 'JPG · 9:16 CAPA', file: './assets/serie-humor/episodios/ep01-capa-9x16.jpg', thumb: './assets/serie-humor/episodios/ep01-capa-9x16.jpg', mime: 'image/jpeg' },
+        { title: 'Galeria Completa · Elenco Fixo (6 Personagens)', type: 'JPG · 16:9 GALERIA', file: './assets/serie-humor/personagens/00-galeria-elenco-completo.jpg', thumb: './assets/serie-humor/personagens/00-galeria-elenco-completo.jpg', mime: 'image/jpeg' },
+        { title: '01 · O "Maromba Raiz" (Protagonista)', type: 'JPG · CARD 3:4 HD', file: './assets/serie-humor/personagens/01-maromba-raiz.jpg', thumb: './assets/serie-humor/personagens/01-maromba-raiz.jpg', mime: 'image/jpeg' },
+        { title: '02 · O "Frango Iniciante"', type: 'JPG · CARD 3:4 HD', file: './assets/serie-humor/personagens/02-frango-iniciante.jpg', thumb: './assets/serie-humor/personagens/02-frango-iniciante.jpg', mime: 'image/jpeg' },
+        { title: '03 · O "Seco Definido" (Trincado)', type: 'JPG · CARD 3:4 HD', file: './assets/serie-humor/personagens/03-seco-definido.jpg', thumb: './assets/serie-humor/personagens/03-seco-definido.jpg', mime: 'image/jpeg' },
+        { title: '04 · O "Falso Magro / Barriguinha"', type: 'JPG · CARD 3:4 HD', file: './assets/serie-humor/personagens/04-falso-magro.jpg', thumb: './assets/serie-humor/personagens/04-falso-magro.jpg', mime: 'image/jpeg' },
+        { title: '05 · O "Personal / Instrutor Paciente"', type: 'JPG · CARD 3:4 HD', file: './assets/serie-humor/personagens/05-personal-paciente.jpg', thumb: './assets/serie-humor/personagens/05-personal-paciente.jpg', mime: 'image/jpeg' },
+        { title: '06 · Órgãos & Músculos Falantes (Raio-X)', type: 'JPG · CARD 3:4 HD', file: './assets/serie-humor/personagens/06-orgaos-musculos-falantes.jpg', thumb: './assets/serie-humor/personagens/06-orgaos-musculos-falantes.jpg', mime: 'image/jpeg' },
+      ],
+      spritesHumor: [
+        { title: 'Sprite 01 · Maromba Raiz (Fundo Transparente)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/maromba_raiz.png', thumb: './assets/serie-humor/sprites/maromba_raiz.png', mime: 'image/png' },
+        { title: 'Sprite 02 · Frango Iniciante (Fundo Transparente)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/frango_iniciante.png', thumb: './assets/serie-humor/sprites/frango_iniciante.png', mime: 'image/png' },
+        { title: 'Sprite 03 · Seco Definido (Fundo Transparente)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/seco_definido.png', thumb: './assets/serie-humor/sprites/seco_definido.png', mime: 'image/png' },
+        { title: 'Sprite 04 · Falso Magro (Fundo Transparente)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/falso_magro.png', thumb: './assets/serie-humor/sprites/falso_magro.png', mime: 'image/png' },
+        { title: 'Sprite 05 · Personal Paciente (Fundo Transparente)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/personal_paciente.png', thumb: './assets/serie-humor/sprites/personal_paciente.png', mime: 'image/png' },
+        { title: 'Mascote 06A · Bíceps Falante (Raio-X PNG)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/mascote_biceps.png', thumb: './assets/serie-humor/sprites/mascote_biceps.png', mime: 'image/png' },
+        { title: 'Mascote 06B · Coração Falante (Raio-X PNG)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/mascote_coracao.png', thumb: './assets/serie-humor/sprites/mascote_coracao.png', mime: 'image/png' },
+        { title: 'Mascote 06C · Coluna Lombar Falante (Raio-X PNG)', type: 'PNG · SPRITE HD', file: './assets/serie-humor/sprites/mascote_lombar.png', thumb: './assets/serie-humor/sprites/mascote_lombar.png', mime: 'image/png' },
+      ],
       videos10: [
         { title: '01 · Como o Músculo Funciona?', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-01-como-o-musculo-funciona.mp4', thumb: './assets/instagram/grid-real/01-como-o-musculo-funciona.jpg', mime: 'video/mp4' },
         { title: '02 · Treino de Bíceps em 1 Min (5 ex.)', type: 'MP4 · 9:16', file: './assets/instagram/videos-reais/video-02-treino-biceps-1min.mp4', thumb: './assets/instagram/grid-real/02-treino-biceps-1min.jpg', mime: 'video/mp4' },
@@ -942,7 +982,7 @@
       ],
     };
 
-    let currentTab = 'videos10';
+    let currentTab = 'serieHumor';
     let searchQuery = '';
     const listEl = document.getElementById('mediaList');
     const toastEl = document.getElementById('toast');
@@ -970,20 +1010,42 @@
       return path.split('/').pop() || 'arquivo';
     }
 
+    // Cache em memória para garantir disparo instantâneo do Web Share API no iPhone Safari (sem expirar gesto do usuário)
+    const BLOB_CACHE = new Map();
+
+    async function getCachedBlob(url) {
+      if (BLOB_CACHE.has(url)) return BLOB_CACHE.get(url);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Falha ao baixar arquivo: HTTP ' + res.status);
+      const blob = await res.blob();
+      BLOB_CACHE.set(url, blob);
+      return blob;
+    }
+
+    // Pré-carregar o vídeo piloto em segundo plano para abrir "Salvar Vídeo" no iPhone instantaneamente
+    (function warmPrefetchPilot() {
+      const pilot = CATALOG.serieHumor && CATALOG.serieHumor[0];
+      if (!pilot) return;
+      setTimeout(() => {
+        getCachedBlob(pilot.file).catch(() => {});
+      }, 600);
+    })();
+
     /**
      * SALVAR NA GALERIA (Web Share API com File)
      * No iPhone/Android: Dispara a janela nativa com a opção "Salvar Vídeo" ou "Salvar Imagem"
-     * Caso não seja suportado ou falhe, faz fallback suave via Blob para não abrir player em tela cheia!
+     * Caso o iOS expire o gesto durante o 1º download, mantém em cache e abre no 2º toque instantâneo!
      */
     async function saveToGallery(item, btn) {
       const origText = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> Carregando...`;
+      const wasCached = BLOB_CACHE.has(item.file);
+      if (!wasCached) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> Preparando...`;
+      }
 
       try {
-        const res = await fetch(item.file);
-        if (!res.ok) throw new Error('Falha ao baixar arquivo: HTTP ' + res.status);
-        const blob = await res.blob();
+        const blob = await getCachedBlob(item.file);
         const fname = fileNameFromPath(item.file);
         const mimeType = item.mime || blob.type || 'video/mp4';
 
@@ -995,11 +1057,15 @@
               files: [fileObj],
               title: item.title,
             });
-            showToast('✓ Arquivo pronto! Toque em "Salvar Vídeo" para guardar no Rolo da Câmera.');
+            showToast('✓ Pronto! Toque em "Salvar Vídeo" ou "Salvar Imagem" para guardar no Rolo da Câmera.');
             return;
           } catch (shareErr) {
             if (shareErr.name === 'AbortError') {
-              // Usuário fechou a janela nativa sem salvar
+              return;
+            }
+            if (shareErr.name === 'NotAllowedError') {
+              // O arquivo já ficou salvo em BLOB_CACHE; próximo toque dispara instantaneamente!
+              showToast('✅ Arquivo carregado! Toque mais 1x em "📲 Salvar na Galeria" para abrir o menu do iPhone!', 5000);
               return;
             }
             console.warn('Web Share falhou ou foi bloqueado, executando fallback Blob...', shareErr);

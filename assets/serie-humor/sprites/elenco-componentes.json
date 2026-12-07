@@ -1,0 +1,113 @@
+{
+  "serie": "Piff Paff Gym — Série Humor & Anatomia 9:16",
+  "version": "1.0.0",
+  "aspectRatio": "9:16",
+  "palette": {
+    "bg": "#09090b",
+    "surface": "#121217",
+    "emerald": "#10b981",
+    "emeraldLight": "#34d399",
+    "gold": "#f59e0b",
+    "danger": "#ef4444",
+    "xrayCyan": "#22d3ee"
+  },
+  "personagens": [
+    {
+      "id": "maromba_raiz",
+      "numero": "01",
+      "nome": "O \"Maromba Raiz\"",
+      "papel": "Protagonista",
+      "corDestaque": "#10b981",
+      "emoji": "💪",
+      "descricao": "Tronco gigante, braços enormes, pernas fininhas (nunca treina perna), cabeça pequena, regata cavada e cara de quem acha que sabe tudo de treino.",
+      "bordao": "\"Treino pago! Pump absurdo!\"",
+      "sprite": "./sprites/maromba_raiz.png",
+      "card": "./personagens/01-maromba-raiz.jpg",
+      "voz": { "voice": "pt-BR-AntonioNeural", "rate": "+5%", "pitch": "-3Hz" },
+      "vozPreTreino": { "voice": "pt-BR-AntonioNeural", "rate": "+28%", "pitch": "+6Hz" }
+    },
+    {
+      "id": "frango_iniciante",
+      "numero": "02",
+      "nome": "O \"Frango Iniciante\"",
+      "papel": "Aprendiz Assustado",
+      "corDestaque": "#38bdf8",
+      "emoji": "🐥",
+      "descricao": "Bem magrinho, desengonçado, usando camiseta larga, tênis colorido e expressão sempre assustada ou confusa olhando para os aparelhos.",
+      "bordao": "\"Moço, onde é que liga esse aparelho?\"",
+      "sprite": "./sprites/frango_iniciante.png",
+      "card": "./personagens/02-frango-iniciante.jpg",
+      "voz": { "voice": "pt-BR-AntonioNeural", "rate": "+8%", "pitch": "+12Hz" }
+    },
+    {
+      "id": "seco_definido",
+      "numero": "03",
+      "nome": "O \"Seco Definido\"",
+      "papel": "Trincado da Marmita",
+      "corDestaque": "#22c55e",
+      "emoji": "🥦",
+      "descricao": "Baixo percentual de gordura, veias saltadas, tanquinho super marcado, regata colada, obcecado por dieta, frango e marmita.",
+      "bordao": "\"Bateu os macros de hoje ou só treinou o ego?\"",
+      "sprite": "./sprites/seco_definido.png",
+      "card": "./personagens/03-seco-definido.jpg",
+      "voz": { "voice": "pt-BR-AntonioNeural", "rate": "+3%", "pitch": "+2Hz" }
+    },
+    {
+      "id": "falso_magro",
+      "numero": "04",
+      "nome": "O \"Falso Magro\"",
+      "papel": "Rei do Abdominal",
+      "corDestaque": "#f59e0b",
+      "emoji": "🔥",
+      "descricao": "Braços finos e barriguinha saliente, sempre tentando fazer mil abdominais por dia para perder gordura localizada.",
+      "bordao": "\"Só mais 800 abdominais e a barriga seca!\"",
+      "sprite": "./sprites/falso_magro.png",
+      "card": "./personagens/04-falso-magro.jpg",
+      "voz": { "voice": "pt-BR-AntonioNeural", "rate": "-2%", "pitch": "+4Hz" }
+    },
+    {
+      "id": "personal_paciente",
+      "numero": "05",
+      "nome": "O \"Personal Paciente\"",
+      "papel": "Instrutor Exausto",
+      "corDestaque": "#a855f7",
+      "emoji": "📋",
+      "descricao": "Camiseta de instrutor, prancheta e cronômetro na mão, com cara de quem já viu de tudo e cansou de corrigir execução errada.",
+      "bordao": "\"Respira fundo... não é problema meu se a lombar pedir demissão.\"",
+      "sprite": "./sprites/personal_paciente.png",
+      "card": "./personagens/05-personal-paciente.jpg",
+      "voz": { "voice": "pt-BR-AntonioNeural", "rate": "-6%", "pitch": "-6Hz" }
+    },
+    {
+      "id": "orgaos_musculos_falantes",
+      "numero": "06",
+      "nome": "Órgãos & Músculos Falantes",
+      "papel": "Mascotes Internos (Raio-X)",
+      "corDestaque": "#22d3ee",
+      "emoji": "🩻",
+      "descricao": "Versões cartoon expressivas com rostinhos e braços para o Bíceps, a Coluna Lombar e o Coração, que aparecem em zoom de raio-X reclamando ou comemorando.",
+      "bordao": "\"Ô chefe, vai me chamar pra trabalhar hoje?!\"",
+      "card": "./personagens/06-orgaos-musculos-falantes.jpg",
+      "mascotes": [
+        {
+          "id": "mascote_biceps",
+          "nome": "Bíceps Falante",
+          "sprite": "./sprites/mascote_biceps.png",
+          "voz": { "voice": "pt-BR-AntonioNeural", "rate": "+10%", "pitch": "+16Hz" }
+        },
+        {
+          "id": "mascote_coracao",
+          "nome": "Coração Falante",
+          "sprite": "./sprites/mascote_coracao.png",
+          "voz": { "voice": "pt-BR-AntonioNeural", "rate": "+30%", "pitch": "+18Hz" }
+        },
+        {
+          "id": "mascote_lombar",
+          "nome": "Coluna Lombar Falante",
+          "sprite": "./sprites/mascote_lombar.png",
+          "voz": { "voice": "pt-BR-AntonioNeural", "rate": "+5%", "pitch": "+10Hz" }
+        }
+      ]
+    }
+  ]
+}
