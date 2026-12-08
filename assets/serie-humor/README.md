@@ -1,9 +1,11 @@
-# Piff Paff Gym & @bicepsrevoltado — Série Humor de Academia & Anatomia (20 Vídeos 9:16 Reels)
+# Piff Paff Gym & @bicepsrevoltado — Série Humor de Academia & Anatomia (24 Vídeos 9:16 Reels)
 
-Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 2D cartoon/vetorial moderno), **Minissérie `@bicepsrevoltado` — Síndrome do Peso de Ego (3 episódios, 45–60s)**, **Vídeo Oficial de Apresentação do Elenco**, **Temporada 1 (9 episódios)**, **Série Mitos & Ciência (4 episódios)** e **Minissérie Viral Dia de Perna (3 Partes)** — todos em Studio HD vertical (`1080×1920`, `30fps`, H.264 `yuv420p` + AAC Stereo, prontos para Galeria do iPhone e Instagram Reels).
+Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 2D cartoon/vetorial moderno), **4 Virais do Instagram `@bicepsrevoltado`**, **Minissérie `@bicepsrevoltado` — Síndrome do Peso de Ego (3 episódios)**, **Vídeo Oficial de Apresentação do Elenco**, **Temporada 1 (9 episódios)**, **Série Mitos & Ciência (4 episódios)** e **Minissérie Viral Dia de Perna (3 Partes)** — todos em Studio HD vertical (`1080×1920`, `30fps`, H.264 `yuv420p` + AAC Stereo, prontos para Galeria do iPhone e Instagram Reels).
 
 ## Packs ZIP (<50 MB cada)
 
+- `pack-bicepsrevoltado-virais-01-02.zip` — Virais #01 e #02 `@bicepsrevoltado` (Pré-Treino 220 BPM + Só Faltam 2 Séries no Celular + Capas).
+- `pack-bicepsrevoltado-virais-03-04.zip` — Virais #03 e #04 `@bicepsrevoltado` (Treino Leve + Música Proibida + Dieta até Sexta 19h + Capas).
 - `pack-bicepsrevoltado-peso-de-ego-3eps.zip` — Minissérie `@bicepsrevoltado` *Síndrome do Peso de Ego* (Ep. 01/03, Ep. 02/03, Ep. 03/03 + Capas).
 - `pack-minisserie-perna-parte1-a-3.zip` — Minissérie Viral *O Desafio do Dia de Perna* (Partes 1, 2 e 3 + Capas).
 - `pack-mitos-e-ciencia-ep10-a-ep13.zip` — Série Mitos & Ciência (Ep. 10 ao 13 + Capas).
@@ -15,6 +17,10 @@ Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos
 
 | Ep. | Título | Arquivo MP4 |
 |---|---|---|
+| VR01 | `@bicepsrevoltado` · Viral #01: Quando o Pré-Treino Bate Forte! (220 BPM) | `episodios/vr01-quando-pre-treino-bate-forte-demais-9x16.mp4` |
+| VR02 | `@bicepsrevoltado` · Viral #02: A Mentira do "Só Faltam 2 Séries" no Celular | `episodios/vr02-mentira-so-faltam-2-series-no-celular-9x16.mp4` |
+| VR03 | `@bicepsrevoltado` · Viral #03: A Mentira do "Hoje É Treino Leve" (Música Proibida) | `episodios/vr03-hoje-vou-treinar-leve-musica-proibida-9x16.mp4` |
+| VR04 | `@bicepsrevoltado` · Viral #04: Dieta 100% Foco... Até Sexta 19h! | `episodios/vr04-dieta-perfeita-segunda-ate-sexta-noite-9x16.mp4` |
 | BR01 | `@bicepsrevoltado` · Síndrome do Peso de Ego • Ep. 01/03: O Efeito "Plateia" na Academia | `episodios/br01-sindrome-peso-de-ego-ep01-efeito-plateia-9x16.mp4` |
 | BR02 | `@bicepsrevoltado` · Síndrome do Peso de Ego • Ep. 02/03: A Vergonha de Abaixar a Carga | `episodios/br02-sindrome-peso-de-ego-ep02-vergonha-abaixar-carga-9x16.mp4` |
 | BR03 | `@bicepsrevoltado` · Síndrome do Peso de Ego • Ep. 03/03 (FINAL): O Segredo Real da Hipertrofia | `episodios/br03-sindrome-peso-de-ego-ep03-segredo-hipertrofia-9x16.mp4` |
