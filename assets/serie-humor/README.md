@@ -1,9 +1,10 @@
-# Piff Paff Gym — Série Humor de Academia & Anatomia (17 Vídeos 9:16 Reels)
+# Piff Paff Gym & @bicepsrevoltado — Série Humor de Academia & Anatomia (20 Vídeos 9:16 Reels)
 
-Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 2D cartoon/vetorial moderno), **Vídeo Oficial de Apresentação do Elenco**, **Temporada 1 (9 episódios)**, **Série Mitos & Ciência (4 episódios)** e **Minissérie Viral em 3 Partes** — todos em Studio HD vertical (`1080×1920`, `30fps`, H.264 `yuv420p` + AAC Stereo, prontos para Galeria do iPhone e Instagram Reels).
+Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 2D cartoon/vetorial moderno), **Minissérie `@bicepsrevoltado` — Síndrome do Peso de Ego (3 episódios, 45–60s)**, **Vídeo Oficial de Apresentação do Elenco**, **Temporada 1 (9 episódios)**, **Série Mitos & Ciência (4 episódios)** e **Minissérie Viral Dia de Perna (3 Partes)** — todos em Studio HD vertical (`1080×1920`, `30fps`, H.264 `yuv420p` + AAC Stereo, prontos para Galeria do iPhone e Instagram Reels).
 
 ## Packs ZIP (<50 MB cada)
 
+- `pack-bicepsrevoltado-peso-de-ego-3eps.zip` — Minissérie `@bicepsrevoltado` *Síndrome do Peso de Ego* (Ep. 01/03, Ep. 02/03, Ep. 03/03 + Capas).
 - `pack-minisserie-perna-parte1-a-3.zip` — Minissérie Viral *O Desafio do Dia de Perna* (Partes 1, 2 e 3 + Capas).
 - `pack-mitos-e-ciencia-ep10-a-ep13.zip` — Série Mitos & Ciência (Ep. 10 ao 13 + Capas).
 - `pack-serie-humor-ep01-completo.zip` — Ep. 01 (boca corrigida) + 6 cards HD + 8 sprites PNG transparentes.
@@ -14,6 +15,9 @@ Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos
 
 | Ep. | Título | Arquivo MP4 |
 |---|---|---|
+| BR01 | `@bicepsrevoltado` · Síndrome do Peso de Ego • Ep. 01/03: O Efeito "Plateia" na Academia | `episodios/br01-sindrome-peso-de-ego-ep01-efeito-plateia-9x16.mp4` |
+| BR02 | `@bicepsrevoltado` · Síndrome do Peso de Ego • Ep. 02/03: A Vergonha de Abaixar a Carga | `episodios/br02-sindrome-peso-de-ego-ep02-vergonha-abaixar-carga-9x16.mp4` |
+| BR03 | `@bicepsrevoltado` · Síndrome do Peso de Ego • Ep. 03/03 (FINAL): O Segredo Real da Hipertrofia | `episodios/br03-sindrome-peso-de-ego-ep03-segredo-hipertrofia-9x16.mp4` |
 | 00 | Apresentação Oficial do Elenco (Reels & Destaques) | `episodios/ep00-apresentacao-do-elenco-9x16.mp4` |
 | 01 | O "Treino Completo" de Bíceps (Boca Corrigida) | `episodios/ep01-treino-completo-de-biceps-9x16.mp4` |
 | 02 | O Dia de Perna Que Nunca Chega | `episodios/ep02-dia-de-perna-que-nunca-chega-9x16.mp4` |
