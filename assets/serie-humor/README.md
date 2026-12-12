@@ -1,6 +1,6 @@
-# Piff Paff Gym & @bicepsrevoltado — Série Humor de Academia & Anatomia (26 Vídeos 9:16 Reels)
+# Piff Paff Gym & @bicepsrevoltado — Série Humor de Academia & Anatomia (27 Vídeos 9:16 Reels)
 
-Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 2D cartoon/vetorial moderno), **Especial Bastidores do Campeonato (2 Partes · ~1 min cada)**, **4 Virais do Instagram `@bicepsrevoltado`**, **Minissérie `@bicepsrevoltado` — Síndrome do Peso de Ego (3 episódios)**, **Vídeo Oficial de Apresentação do Elenco**, **Temporada 1 (9 episódios)**, **Série Mitos & Ciência (4 episódios)** e **Minissérie Viral Dia de Perna (3 Partes)** — todos em Studio HD vertical (`1080×1920`, `30fps`, H.264 `yuv420p` + AAC Stereo, prontos para Galeria do iPhone e Instagram Reels).
+Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos (estilo 2D cartoon/vetorial moderno), **Especial Projeto Verão Balneário Camboriú (Elenco Completo)**, **Especial Bastidores do Campeonato (2 Partes)**, **4 Virais do Instagram `@bicepsrevoltado`**, **Minissérie `@bicepsrevoltado` — Síndrome do Peso de Ego (3 episódios)**, **Vídeo Oficial de Apresentação do Elenco**, **Temporada 1 (9 episódios)**, **Série Mitos & Ciência (4 episódios)** e **Minissérie Viral Dia de Perna (3 Partes)** — todos em Studio HD vertical (`1080×1920`, `30fps`, H.264 `yuv420p` + AAC Stereo, prontos para Galeria do iPhone, Instagram Reels e TikTok).
 
 ## Packs ZIP (<50 MB cada)
 
@@ -18,6 +18,7 @@ Pacote completo de assets reutilizáveis, elenco fixo de 6 personagens caricatos
 
 | Ep. | Título | Arquivo MP4 |
 |---|---|---|
+| BC01 | `@bicepsrevoltado` · Especial Verão: Projeto Balneário Camboriú (Elenco Completo na Praia Central) | `episodios/bc01-projeto-verao-balneario-camboriu-sem-camisa-9x16.mp4` |
 | CAMP01 | `@bicepsrevoltado` · Bastidores do Campeonato • Parte 1/2: O Protocolo Proibido | `episodios/camp01-bastidores-campeonato-parte1-protocolo-proibido-9x16.mp4` |
 | CAMP02 | `@bicepsrevoltado` · Bastidores do Campeonato • Parte 2/2 (FINAL): A Revelação no Palco | `episodios/camp02-bastidores-campeonato-parte2-revelacao-palco-9x16.mp4` |
 | VR01 | `@bicepsrevoltado` · Viral #01: Quando o Pré-Treino Bate Forte! (220 BPM) | `episodios/vr01-quando-pre-treino-bate-forte-demais-9x16.mp4` |
